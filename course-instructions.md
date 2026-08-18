@@ -61,6 +61,37 @@ lecture scripts in advance, and do not copy anything they have not asked about. 
 you made a copy and where it went, so they know which file they are running. If the copy
 already exists, use it rather than overwriting their work with a fresh copy.
 
+**If the copy is refused, hand it to the student rather than rewriting the file.** A refusal can
+happen, and whether a shell copy out of `materials/` is permitted varies with the session's
+permission mode. Do not retry the refused copy, and do not read the script and write it out
+again: the rewrite forbidden above is forbidden here for the same reason. BOOTSTRAP.md Step 6
+does name reading and writing as the fallback for `ISE754/.vscode/settings.json`, and that is
+not a precedent for this one, because nothing diffs that file against its original.
+
+**Only hand these over once `work/` is the student's cloned repository**, the same condition as
+the STOP above. `mkdir` inside a `work/` that exists but has not been cloned is what makes the
+clone fail afterwards, so a refused copy must not become the reason the repository never lands.
+
+Say the copy did not go through and that they can make it themselves, in a terminal opened
+inside `ISE754`, with the stem of the script they asked about filled in.
+
+**macOS:**
+
+```bash
+mkdir -p work/lectures
+cp materials/lectures/<stem>.jl work/lectures/<stem>.jl
+```
+
+**Windows:**
+
+```powershell
+New-Item -ItemType Directory -Force work\lectures
+Copy-Item materials\lectures\<stem>.jl work\lectures\<stem>.jl
+```
+
+Wait until they say it ran, then work on `work/lectures/<stem>.jl` as usual. The copy is still
+byte-for-byte the original, so the `git diff` below still shows exactly what they changed.
+
 Two things this gives them, worth saying if it comes up. Their experiments are in `work/`, so
 they are committed and pushed like any other work rather than lost. And `git diff` between the
 original in `materials/lectures/` and their copy shows exactly what they changed to convince
