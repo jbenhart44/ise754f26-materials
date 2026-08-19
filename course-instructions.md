@@ -73,21 +73,42 @@ the STOP above. `mkdir` inside a `work/` that exists but has not been cloned is 
 clone fail afterwards, so a refused copy must not become the reason the repository never lands.
 
 Say the copy did not go through and that they can make it themselves, in a terminal opened
-inside `ISE754`, with the stem of the script they asked about filled in.
+inside `ISE754`, with the stem of the script they asked about filled in. **The commands refuse to
+overwrite an existing copy**, because the rule above holds here too: if `work/lectures/<stem>.jl`
+is already there, that file is their work, and a plain copy would destroy whatever they changed
+in it.
 
 **macOS:**
 
 ```bash
 mkdir -p work/lectures
-cp materials/lectures/<stem>.jl work/lectures/<stem>.jl
+if [ -e work/lectures/<stem>.jl ]; then
+  echo "You already have work/lectures/<stem>.jl. Keeping it."
+else
+  cp materials/lectures/<stem>.jl work/lectures/<stem>.jl
+fi
 ```
 
 **Windows:**
 
 ```powershell
 New-Item -ItemType Directory -Force work\lectures
-Copy-Item materials\lectures\<stem>.jl work\lectures\<stem>.jl
+if (Test-Path work\lectures\<stem>.jl) {
+  Write-Host "You already have work\lectures\<stem>.jl. Keeping it."
+} else {
+  Copy-Item materials\lectures\<stem>.jl work\lectures\<stem>.jl
+}
 ```
+
+`cp -n` is the shorter way to write the macOS one and is deliberately not used: measured on
+macOS, it does keep the existing file, but it exits 1 and prints nothing, so the student sees a
+failure indicator and no reason for it. The form above exits 0 either way and says which of the
+two things happened.
+
+**If you run these yourself and the copy is refused, that is not a defect in the commands.** An
+assistant session can be stopped from writing outside its own working directory, and that is a
+different mechanism from anything a student meets typing the same line in their terminal. Testing
+these from inside a session is therefore not a test of what the student does.
 
 Wait until they say it ran, then work on `work/lectures/<stem>.jl` as usual. The copy is still
 byte-for-byte the original, so the `git diff` below still shows exactly what they changed.
