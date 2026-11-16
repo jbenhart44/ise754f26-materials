@@ -1118,7 +1118,7 @@ Table 3: Single-product problems in this lecture: whether capacity’s availabil
 
 | Capacity | Problem | Solved by |
 |---|---|---|
-| Set outside the model: $u_{ij}$ given, $0$ where unavailable | no setup cost, Model 2’s assumptions hold (Ex. 3, 7) | greedy procedure, Model 2; its plan is optimal, costing the same as the linear program’s |
+| Set outside the model: $u_{ij}$ given, $0$ where unavailable | no setup cost, Model 2’s assumptions hold (Ex. 3, 7) | greedy procedure, Model 2; its plan is optimal, at the same cost as the linear program’s |
 | | no setup cost, a storage limit binds (Ex. 4) | linear program, Model 1; the greedy plan breaks the limit |
 | | no setup cost, a base resource and a costlier one, a multigraph (Sec. 2.4) | minimum cost network flow on the multigraph, as in Lecture 4.2 |
 | Gated inside the model by indicators $z_{ij}$ | no setup cost (Sec. 3) | linear program, Model 1: the indicators determine nothing |

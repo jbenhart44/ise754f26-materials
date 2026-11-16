@@ -1067,7 +1067,7 @@ fig
 
 Figure 10: The independent transport charge for a Class 200 shipment from 27606 to 32606. The LTL estimate governs below the break-even, a single truckload above it, and each is floored at its own minimum charge. The flat left end is the LTL minimum charge; the step at the maximum payload is the second truck. The horizontal axis is split at one ton, marked by the dashed rule, so that the LTL branch has room to show its shape.
 
-Fig. 10 is that charge over the whole range, and the two points marked on it are the two the statement asks for.
+Fig. 10 is that charge over the whole range, and the two points shown on it are the two the statement asks for.
 
 The charge is floored at \$87.51, follows the LTL estimate to 0.796 ton, and is a single truckload at \$1357.2 from there to $q_{\max}$.
 

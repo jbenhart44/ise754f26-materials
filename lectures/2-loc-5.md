@@ -161,7 +161,7 @@ prt(DataFrame(place = ["Atlanta", "Jacksonville"],
 
 Atlanta’s metropolitan area holds fourteen times its city population; Jacksonville’s holds less than twice. The same field means something different in the two rows, which is what disqualifies it: a weight is useful only if it means the same thing everywhere it is used. Neither figure is wrong, and both answer a question about municipal boundaries rather than about where demand is.
 
-So city data is for labeling and not for weighting. A map marked with three-digit ZIP codes tells a reader nothing, and the same map marked with city names is legible at a glance, which is a real use and the one this course makes of it.
+So city data is for labeling and not for weighting. A map labeled with three-digit ZIP codes tells a reader nothing, and the same map labeled with city names is legible at a glance, which is a real use and the one this course makes of it.
 
 If nothing else from this lecture survives, this should: city data is for labeling. The rule is stated that strongly because it is routinely broken, and because it was broken earlier in this course on purpose. Lectures 2.2 and 2.3 weighted North and South Carolina places by population and located against them, which was the right call then: the point of those lectures was the objective and the search, and a demand set that needed no explanation kept them out of the way. From here on the demand set is the subject, and the shortcut has to go. Cities carry a name, which no census unit does, and that is the whole of what they are good for.
 

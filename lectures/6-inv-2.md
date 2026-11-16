@@ -28,7 +28,7 @@ At first glance a backorder might not seem costly. A customer who walks into a s
 
 Sometimes the cost is spelled out. Under vendor-managed inventory, in which the stock at a location is managed by the company that supplies it rather than the one that uses it, a supplier may hold the stock that feeds an automobile assembly plant, with the one requirement that whenever a bumper is needed to put on a vehicle, it is there. If it is not, the car cannot be made, and it is not a lost sale; the plant has to wait for a backorder. Such agreements, service level agreements, typically carry well-defined penalties: if the bumper is not available within 15 minutes of when it is needed on the line, a penalty of something like \$500 starts, and beyond an hour it rises to something like three or four thousand dollars. The vendor can take the service level agreement and plug it into its model to determine how much inventory to carry to avoid those costs.
 
-The cost of an underage is thus split between two possibilities. A lost sale costs the profit the unit would have earned, $p - c$, the underage cost $c_{\text{under}}$ of Lecture 6.1 (Eq. 15 in Lecture 6.1). A backorder has obvious direct costs, such as expediting the replacement or drop shipping it from the supplier straight to the customer; it has the indirect cost of the goodwill lost; and in some cases a contract with the customer sets an explicit cost for each unit backordered, and sometimes for each sale lost, as a service guarantee. The cost of a backorder is often taken to be a fixed penalty for each unit backordered. Here it is taken instead as a delay discount, the share of the unit profit lost for each period the customer waits, the way Lecture 6.3 evaluates the wait for a make-to-stock product, one made ahead of demand and sold from stock rather than made to order.2
+The cost of an underage is thus split between two possibilities. A lost sale costs the profit the unit would have made, $p - c$, the underage cost $c_{\text{under}}$ of Lecture 6.1 (Eq. 15 in Lecture 6.1). A backorder has obvious direct costs, such as expediting the replacement or drop shipping it from the supplier straight to the customer; it has the indirect cost of the goodwill lost; and in some cases a contract with the customer sets an explicit cost for each unit backordered, and sometimes for each sale lost, as a service guarantee. The cost of a backorder is often taken to be a fixed penalty for each unit backordered. Here it is taken instead as a delay discount, the share of the unit profit lost for each period the customer waits, the way Lecture 6.3 evaluates the wait for a make-to-stock product, one made ahead of demand and sold from stock rather than made to order.2
 
 ### Base stock and reorder point
 
@@ -221,7 +221,7 @@ where
 
 $\pi_0$ and $\bar q$ are the two performance measures of Sec. 1, each a function of $q_{\max}$. How they are calculated, for Poisson demand or by simulation, follows the two models.
 
-Eq. 1 is the overall problem, and it is not that different from the one-time case of Lecture 6.1, which also maximized profit with one knob, the quantity to order. Here the one knob being tuned is the value of $q_{\max}$ that maximizes total profit. Set beside the operating profit of Lecture 6.1, $\pi(q, d_i) = p \min\{q, d_i\} - c q$ (Eq. 11 in Lecture 6.1), the first term of Eq. 1 is the same unit profit $p - c$ earned on the demand that is satisfied, $(1 - \pi_0) r_a$ units a period, since each unit sold is replaced at cost $c$. The second term takes the place of the cost of the units over: a unit not sold is no longer lost but carried, at a cost of $c h$ for each period it is on hand.
+Eq. 1 is the overall problem, and it is not that different from the one-time case of Lecture 6.1, which also maximized profit with one knob, the quantity to order. Here the one knob being tuned is the value of $q_{\max}$ that maximizes total profit. Set beside the operating profit of Lecture 6.1, $\pi(q, d_i) = p \min\{q, d_i\} - c q$ (Eq. 11 in Lecture 6.1), the first term of Eq. 1 is the same unit profit $p - c$ made on the demand that is satisfied, $(1 - \pi_0) r_a$ units a period, since each unit sold is replaced at cost $c$. The second term takes the place of the cost of the units over: a unit not sold is no longer lost but carried, at a cost of $c h$ for each period it is on hand.
 
 A backorder is modeled by a delay discount, as Lecture 6.3 does for make-to-stock production. Some procurement contracts charge a penalty for each day of delay. Model 2 is base stock with backorders, with what changes from Model 1 shown against it:
 
@@ -258,7 +258,7 @@ with the other symbols as in Model 1’s formulation, and
 
 The delay discount is the cost of a backorder: the share $g$ of the unit profit is lost for each period a demand waits, so a backorder waiting a lead time costs $(p - c) \, g \, t_e$. The other common cost of a backorder is a fixed penalty for each unit backordered, which would take the place of $(p - c) \, g \, t_e$ in Eq. 2. How $g$ is estimated for a product is taken up in Lecture 6.3, where the same delay discount evaluates the wait of a make-to-stock producer’s backorders.
 
-In total profit, the probability of being out of stock, $\pi_0$, is then the fraction of customers who have to backorder, and on those units the unit profit is reduced by the delay discount. The rest of the time, a fraction $1 - \pi_0$, the unit profit is earned in full from inventory. Set side by side, Eq. 1 and Eq. 2 differ only in their first term, the cost of a stockout. With a lost sale, a stockout costs the whole unit profit $p - c$; with a backorder, its cost is the delay discount, the share $g \, t_e$ of the unit profit. At $g \, t_e = 1$ the two objectives are the same, and at $g \, t_e = 1/2$ a backorder is the half of a lost sale of Sec. 1.
+In total profit, the probability of being out of stock, $\pi_0$, is then the fraction of customers who have to backorder, and on those units the unit profit is reduced by the delay discount. The rest of the time, a fraction $1 - \pi_0$, the unit profit is made in full from inventory. Set side by side, Eq. 1 and Eq. 2 differ only in their first term, the cost of a stockout. With a lost sale, a stockout costs the whole unit profit $p - c$; with a backorder, its cost is the delay discount, the share $g \, t_e$ of the unit profit. At $g \, t_e = 1$ the two objectives are the same, and at $g \, t_e = 1/2$ a backorder is the half of a lost sale of Sec. 1.
 
 ### Simulation
 
@@ -686,7 +686,7 @@ Compute the probabilities with Eq. 6 and Eq. 7, one term at a time.
 The mean demand during a lead time is the arrival rate times the lead time. Its units, units a period times periods, are units, a Units check of Lecture 1.2:
 
 $$
-\mu = r_a t_e = 6 \times 0.125 = 0.75 \text{ units}
+\mu = r_a \, t_e = 6 \times 0.125 = 0.75 \text{ units}
 
 $$
 
@@ -902,7 +902,7 @@ Figure 5: The units on hand at a maximum level of 3 and the mean demand during a
 
 Sliced vertically, by outcome, each column contributes $\Pr(D_L = d)\,(q_{\max} - d)$, giving the textbook $\mathbb{E}[(q_{\max} - D_L)^{+}]$. Sliced horizontally, by unit, each row’s shaded length is $F(j - 1)$, giving the sum of the cumulative distribution function. Same area, so same answer. The right edge of the staircase of shaded rows is the cumulative distribution function laid on its side.
 
-The first unit sits less than half the time on the shelf and the last unit almost always does, which makes safety stock visible. In Fig. 5, unit 1 is on hand 0.4724 of the time and unit 3 0.9595. Raising $q_{\max}$ by one adds a new bottom row of length $F(q_{\max})$: the new unit sits idle with probability $F(q_{\max})$, costing $c \, h \, F(q_{\max})$, the carrying cost Ex. 3(c) sets against the stockouts the unit saves.
+The first unit sits less than half the time on the shelf and the last unit almost always does, which makes safety stock visible. In Fig. 5, unit 1 is on hand 0.4724 of the time and unit 3 0.9595. Raising $q_{\max}$ by one adds a new bottom row of length $F(q_{\max})$: the new unit sits idle with probability $F(q_{\max})$, at a cost of $c \, h \, F(q_{\max})$, the carrying cost Ex. 3(c) sets against the stockouts the unit saves.
 
 This result does not need Poisson. Nothing in the staircase argument used the Poisson formula; Poisson only set the column widths. The identity holds for any integer-valued lead-time demand with backorders (for continuous demand, the sum becomes $\int_0^{q_{\max}} F(x)\,dx$), and so does the fraction of the time with none on hand, the end of the last row. Check with deterministic demand $D_L = 2$ and $q_{\max} = 4$: inventory is 2, and $F(0) + F(1) + F(2) + F(3) = 0 + 0 + 1 + 1 = 2$, a Landmark check of Lecture 1.2.
 
@@ -1128,7 +1128,7 @@ qmax        F      pi0      qbar        TP      TPbo
 
 The simulation of Ex. 1(a) and these formulas are two methods for the same quantities, a Triangulate check of Lecture 1.2. With backorders they agree: the simulated fraction out of stock, 0.0405, and average on hand, 2.2572, are the formulas’ 0.0405 and 2.2585 to within the sampling error of the simulation. With lost sales they do not: the simulated fraction lost, 0.0336, is below 0.0405, and the simulated average on hand, 2.2739, is a little above 2.2585. With backorders, every demand orders a replacement, so the units on order are the demand during a lead time, $D_L$, a Poisson count with mean $\mu$, and a demand is out of stock exactly when $D_L \ge q_{\max}$, as Eq. 11 has it. With lost sales, a demand that finds none on hand orders nothing, so the units on order never exceed $q_{\max}$, and all $q_{\max}$ of them are on order less often. The best level is 3 either way (Ex. 1(b)).
 
-Row 4, $q_{\max} = 3$, is Ex. 3(a)’s calculation. No level can earn more than $(p - c) r_a$, the profit of selling every unit of demand with none held, which is Lecture 6.1’s total operating profit of perfect prediction (Eq. 16 in Lecture 6.1) per period, and Code block 15 compares the best level of each model with it:
+Row 4, $q_{\max} = 3$, is Ex. 3(a)’s calculation. No level can make more than $(p - c) r_a$, the profit of selling every unit of demand with none held, which is Lecture 6.1’s total operating profit of perfect prediction (Eq. 16 in Lecture 6.1) per period, and Code block 15 compares the best level of each model with it:
 
 ```julia
 # Code block 15: the best levels, and their shares of perfect prediction
@@ -1142,7 +1142,7 @@ TPᵒ/TPub, TPboᵒ/TPub
 (0.8465694312405372, 0.8668221511129443)
 ```
 
-The best level is $q_{\max} = 3$ either way, below the upper bound of 12, so the bound did not cut the search short, and the same best levels as the simulation of Ex. 1(b), a Triangulate check of Lecture 1.2 on the decision. With lost sales it earns 84.7% of the \$18 bound, and with backorders 86.7%, a Bounds check of Lecture 1.2. Fig. 7 shows where the rest goes with lost sales: at every level, total profit, lost profit, and carrying cost add to the bound, and raising the level trades lost profit for carrying cost. Total profit with backorders lies above it at every level, since a stockout then costs half the unit profit instead of all of it, and the two meet as the level rises and stockouts become rare.
+The best level is $q_{\max} = 3$ either way, below the upper bound of 12, so the bound did not cut the search short, and the same best levels as the simulation of Ex. 1(b), a Triangulate check of Lecture 1.2 on the decision. With lost sales it reaches 84.7% of the \$18 bound, and with backorders 86.7%, a Bounds check of Lecture 1.2. Fig. 7 shows where the rest goes with lost sales: at every level, total profit, lost profit, and carrying cost add to the bound, and raising the level trades lost profit for carrying cost. Total profit with backorders lies above it at every level, since a stockout then costs half the unit profit instead of all of it, and the two meet as the level rises and stockouts become rare.
 
 Show the code that draws this figure
 
@@ -1282,7 +1282,7 @@ Lee, the baker of Lecture 6.1 (Ex. 6 in Lecture 6.1), has developed a new recipe
 
 Example 4(a): The best base stock level
 
-Determine the best base stock level, simulated on the 13 days bootstrapped, and whether the new recipe earns more than the old.
+Determine the best base stock level, simulated on the 13 days bootstrapped, and whether the new recipe makes more than the old.
 
 The fall in price enters Model 1 as a carrying rate, determined as Lecture 3.3 determines one (Eq. 12 in Lecture 3.3), the sum of interest, warehousing and obsolescence. Held a day at a time, a loaf’s interest and warehousing are negligible, about $(0.05 + 0.06)/365 = 0.0003$ a day, so its carrying rate is its obsolescence alone, which the percent-reduction interval of Eq. 13 in Lecture 3.3 determines from the value it loses, $x_h = 0.1$ of its price in $t_h = 1$ day:
 
@@ -1345,7 +1345,7 @@ TPold = mean(pL*min(q61, x) - cL*q61 for x in n[1:N])  # $/day
 (S = 350, TP = 776.22, TP_old = 730.76)
 ```
 
-The best level is 350 loaves, at a total profit of \$776.22 a day. On the same days the old recipe earns \$730.76, so the new recipe is worth \$45.46 a day more, even with each loaf taking a day to produce: Lee should adopt it.
+The best level is 350 loaves, at a total profit of \$776.22 a day. On the same days the old recipe makes \$730.76, so the new recipe is worth \$45.46 a day more, even with each loaf taking a day to produce: Lee should adopt it.
 
 Best level 350 loaves, at a total profit of \$776.22 a day against \$730.76 with the old recipe: adopt the new recipe
 
@@ -1872,14 +1872,14 @@ Determine the largest order quantity to try, with $\beta = 2$.
 The bound on the order quantity is a multiple of the economic order quantity of Lecture 6.1 (Eq. 10 in Lecture 6.1):
 
 $$
-q^{*} = \sqrt{\frac{2 f c_o}{v h}}
+q^{*} = \sqrt{\frac{2 f \, c_o}{v \, h}}
 \tag{16}
 $$
 
 Here the demand rate $f$ of Eq. 16 is the arrival rate $r_a$ and the unit value $v$ is the unit cost $c$, so the economic order quantity is
 
 $$
-q^{*} = \sqrt{\frac{2 r_a c_o}{c h}} = \sqrt{\frac{2(6)(2)}{3(0.3)}} = 5.16398 \text{ units}
+q^{*} = \sqrt{\frac{2 r_a \, c_o}{c \, h}} = \sqrt{\frac{2(6)(2)}{3(0.3)}} = 5.16398 \text{ units}
 
 $$
 
@@ -2023,30 +2023,30 @@ NoteCounted cycle by cycle
 Counted cycle by cycle, from one order to the next, the measures for Poisson demand and a constant lead time are
 
 $$
-TP ( q_{o} , q_{\min} ) = ( p - c ) ( 1 - \pi_{0} ) r_{a} - c h \bar{q} - c_{o} r_{o}
+TP ( q_{o} , q_{\min} ) = ( p - c ) ( 1 - \pi_{0} ) r_{a} - c \, h \, \bar{q} - c_{o} \, r_{o}
 
 $$
 
 where
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\pi_{0}\mkern-1.5mu( q_{\min} )} = \mathrlap{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} r_{a}}{c h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{19}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\pi_{0}\mkern-1.5mu( q_{\min} )} = \mathrlap{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{19}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{\text{safety}}\mkern-1.5mu( q_{\min} )} = \mathrlap{\mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} r_{a}}{c h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{20}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{\text{safety}}\mkern-1.5mu( q_{\min} )} = \mathrlap{\mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{20}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\bar{q} ( q_{o} , q_{\min} )} = \mathrlap{q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} r_{a}}{c h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{21}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\bar{q} ( q_{o} , q_{\min} )} = \mathrlap{q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{21}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{r_{o}\mkern-1.5mu( q_{o} , q_{\min} )} = \mathrlap{\frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} r_{a}}{c h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{22}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{r_{o}\mkern-1.5mu( q_{o} , q_{\min} )} = \mathrlap{\frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{22}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{o , \max}} = \mathrlap{\left\lceil \beta \sqrt{\frac{2 c_{o} r_{a}}{c h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} r_{a}}{c h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{23}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{o , \max}} = \mathrlap{\left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{23}
 $$
 
 The assumptions are the same as those of the base stock model for Poisson demand and constant lead time.
@@ -2492,7 +2492,7 @@ Example 8(a): Nine regional warehouses by hand
 
 Determine the total profit and the average inventory of the nine regional warehouses together, from Ex. 3.
 
-Each regional warehouse is Ex. 3’s: its best maximum level is $q_{\max} = 3$, at a total profit of \$15.23817 per period with an average of 2.25850 units on hand (Ex. 3(a)). With $TP^{(n)}$ and $\bar q^{(n)}$ the total profit and the average inventory of $n$ warehouses together, the nine earn nine times the profit of one:
+Each regional warehouse is Ex. 3’s: its best maximum level is $q_{\max} = 3$, at a total profit of \$15.23817 per period with an average of 2.25850 units on hand (Ex. 3(a)). With $TP^{(n)}$ and $\bar q^{(n)}$ the total profit and the average inventory of $n$ warehouses together, the nine make nine times the profit of one:
 
 $$
 TP^{(9)} = 9 \times 15.23817 = \$137.14353 \text{ per period}
@@ -2574,7 +2574,7 @@ The best level, 14 units, is far below the 27 the nine regional warehouses hold 
 
 Example 8(c): Comparison by hand
 
-Determine how much less inventory the central warehouse holds than the nine regional warehouses, and how much more profit it earns.
+Determine how much less inventory the central warehouse holds than the nine regional warehouses, and how much more profit it makes.
 
 The central warehouse holds 7.25685 units on average, from Ex. 8(b), against the 20.32650 of the nine regional warehouses, from Ex. 8(a), a fraction less of
 
@@ -2583,7 +2583,7 @@ $$
 
 $$
 
-or about 64% less inventory. It earns \$153.90925 per period, from Ex. 8(b), against the \$137.14353 of the nine, from Ex. 8(a), a fraction more of
+or about 64% less inventory. It makes \$153.90925 per period, from Ex. 8(b), against the \$137.14353 of the nine, from Ex. 8(a), a fraction more of
 
 $$
 \frac{TP_{\text{pooled}}}{TP^{(9)}} - 1 = \frac{153.90925}{137.14353} - 1 = 1.12225 - 1 = 0.12225
@@ -2845,7 +2845,7 @@ Table 4: The record each role keeps, one row a week
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
-The game is scored by the total cost of the whole chain, the four roles’ weekly costs added up over the weeks played, not by any one role’s cost. After the last week, the orders each role placed are set beside the orders it received, as in Fig. 20: a role whose orders placed vary more than the orders it received, the larger SCV of Sec. 4, has amplified the variability passed to it, the bullwhip effect.
+The game is evaluated by the total cost of the whole chain, the four roles’ weekly costs added up over the weeks played, not by any one role’s cost. After the last week, the orders each role placed are set beside the orders it received, as in Fig. 20: a role whose orders placed vary more than the orders it received, the larger SCV of Sec. 4, has amplified the variability passed to it, the bullwhip effect.
 
 Example 10: Beer game under two policies
 

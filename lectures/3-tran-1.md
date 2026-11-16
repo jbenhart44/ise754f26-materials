@@ -23,7 +23,7 @@ From a terminology point of view, there is an important distinction between the 
 
 This is the largest piece of terminology in freight transport, and it runs opposite to ordinary usage. Most people would call the transport company the shipper, since it is the party that ships things. In freight transport the sense is flipped: the party that operates the railcars, trucks and ships is the carrier, and the shipper is the party that contracts it. Ordering something on Amazon Prime makes the customer the shipper. A second oddity follows from the first, and it is one that students whose first language is not English have raised more than once: if the load goes by rail or by truck, why is the word shipping? Shipping in this field means any mode. It is not literally about ships.
 
-The distinction is not merely a vocabulary lesson, because it determines which cost information the rest of Transport draws on. Almost all the costing information available is from the carrier’s point of view: what its equipment costs to operate, what it pays its drivers. The cost analysis in this course is taken from the shipper’s side instead, on the assumption that the reader is much more likely to work at a company hiring a carrier than at the carrier.
+The distinction is not merely a vocabulary lesson, because it determines which cost information the rest of Transport draws on. Almost all the cost information available is from the carrier’s point of view: what its equipment costs to operate, what it pays its drivers. The cost analysis in this course is taken from the shipper’s side instead, on the assumption that the reader is much more likely to work at a company hiring a carrier than at the carrier.
 
 Carrier and shipper are the first of a good many terms that read oddly, and the reason they read that way is that freight transport is hundreds and in places thousands of years old. Its vocabulary goes back as far as Old English: solid, ordinary words that carry a particular meaning in this field and nowhere else, which is the opposite of how a new field sounds. Learning the terminology is part of learning the subject, and Sec. 8 collects the rest of it.
 
@@ -101,7 +101,7 @@ That total is a significant share of the whole economy, and the first thing to t
 
 The rest is the cost of holding goods rather than moving them, and it divides about equally between three lines, of which the one whose name says least is the one worth explaining. Financial cost is the financing needed to cover the goods sitting in storage: inventory has to be paid for before it is sold, so it is carried the way any other asset is carried.
 
-It can run the other way too. A grocer with thirty days to pay its supplier, selling the bananas in ten, holds what it owes for the remaining twenty days and can finance other operations with it, so the delay in payment earns rather than costs. Whether inventory is a cost or a source of funds turns on how fast it moves against how long the terms are.
+It can run the other way too. A grocer with thirty days to pay its supplier, selling the bananas in ten, holds what it owes for the remaining twenty days and can finance other operations with it, so the delay in payment is a gain rather than a cost. Whether inventory is a cost or a source of funds turns on how fast it moves against how long the terms are.
 
 Dividing the total carrying cost in Table 2 by the total business inventory it is held against gives the inventory carrying rate the data implies:
 

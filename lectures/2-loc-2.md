@@ -197,7 +197,7 @@ sum(win) = 50.0
 sum(wout) = 60.0
 ```
 
-The plant is (monetary) weight-gaining since $\Sigma w_\text{in} = 50 < \Sigma w_\text{out} = 60$, but the plant is physically weight-losing since $\Sigma f_\text{in} = 150 > \Sigma f_\text{out} = 60$; the difference is due to the higher outbound transport rate, finished goods costing three times as much per ton-mile to move as raw materials. Physically, 150 tons per year arrive to make 60 tons of product, with the difference discarded as scrap. The monetary weights are the ones the location responds to, which is why the plant lands at a customer, pulled toward its market even while shedding mass.
+The plant is (monetary) weight-gaining since $\Sigma w_\text{in} = 50 < \Sigma w_\text{out} = 60$, but the plant is physically weight-losing since $\Sigma f_\text{in} = 150 > \Sigma f_\text{out} = 60$; the difference is due to the higher outbound transport rate: finished goods cost three times as much per ton-mile to move as raw materials. Physically, 150 tons per year arrive to make 60 tons of product, with the difference discarded as scrap. The monetary weights are the ones the location responds to, which is why the plant lands at a customer, pulled toward its market even while shedding mass.
 
 A plant can lose physical weight and gain monetary weight at the same time. The transport rates, not the tons alone, determine which way the location moves.
 
@@ -596,7 +596,7 @@ The single-facility minisum of Sec. 3 was solved with optimize from Optim, a gen
 
 The distance and mapping functions the course needs were not available in any existing package, so they were gathered into a package of their own, Logjam. Packages in the general Julia registry are added by name; Logjam is still an early version and is not registered, so it is added instead by giving the URL of its GitHub repository, with registration by name left as a possibility for later.
 
-Logjam collects tools across the logistics topics of the course: facility location, including discrete p-median and uncapacitated facility-location heuristics and continuous location by alternating location–allocation (ala) and the weighted center of gravity (wcentroid); transportation costing; network analysis and vehicle routing over the FAF5 highway network; a built-in U.S. gazetteer of cities, counties, and ZIP codes; forward and reverse geocoding; and the distance metrics used in this lecture.
+Logjam collects tools across the logistics topics of the course: facility location, including discrete p-median and uncapacitated facility-location heuristics and continuous location by alternating location–allocation (ala) and the weighted center of gravity (wcentroid); transportation costs; network analysis and vehicle routing over the FAF5 highway network; a built-in U.S. gazetteer of cities, counties, and ZIP codes; forward and reverse geocoding; and the distance metrics used in this lecture.
 
 The package cell in Lecture 1.2 adds Logjam by URL:
 
@@ -606,7 +606,7 @@ using Pkg
 Pkg.add(url="https://github.com/mgkay/Logjam")
 ```
 
-Its features activate through package extensions, so its capabilities grow as more packages are loaded: using Logjam alone provides the core location, costing, distance, and geocoding tools; adding CairoMakie enables plotting; adding GeoMakie as well enables the mapping functions, such as makemap and aligntext, used in Sec. 6. The facility-location and routing maps introduced in Lecture 1.1 were drawn with these same mapping tools, and the package’s README is the reference for its full function set. The remainder of this lecture puts Logjam to work computing the distances that the minisum objective needs.
+Its features activate through package extensions, so its capabilities grow as more packages are loaded: using Logjam alone provides the core location, transport cost, distance, and geocoding tools; adding CairoMakie enables plotting; adding GeoMakie as well enables the mapping functions, such as makemap and aligntext, used in Sec. 6. The facility-location and routing maps introduced in Lecture 1.1 were drawn with these same mapping tools, and the package’s README is the reference for its full function set. The remainder of this lecture puts Logjam to work computing the distances that the minisum objective needs.
 
 ## 6. Computing distances with Logjam
 

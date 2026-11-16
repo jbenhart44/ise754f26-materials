@@ -646,7 +646,7 @@ Table 2: Labels (distance, predecessor) after each step of Dijkstra’s procedur
 | 5 | 5 | 0,0 | 3,3 | 2,1 | 8,2 | 10,4 | 13,5 |
 | 6 | 6 | 0,0 | 3,3 | 2,1 | 8,2 | 10,4 | 13,5 |
 
-- The block prints a Markdown table, one println for each row, and the page renders what it prints as a table, since the cell’s output is marked asis.
+- The block prints a Markdown table, one println for each row, and the page renders what it prints as a table, since the cell’s output is set to asis.
 - The label of the node labeled at this step is wrapped in **, Markdown’s bold.
 - A line that opens with a colon after a table is the table’s caption in Markdown, and the {#tbl-...} at its end gives the table its number and the anchor the text refers to.
 
@@ -666,7 +666,7 @@ $$
 
 Table 2 displays all of the intermediate labeling steps, as the loop of the implementation computes them: the node labeled at each step, the current distance estimate of every node, and the predecessors. Initially every distance is infinity except at the starting node, and every predecessor is 0. The path is recovered from the last set of predecessors by starting at the end and going backwards, as above, until the predecessor 0 of node 1 is reached, which is the signal to stop. The predecessors matter in addition to the path because from them the shortest path from node 1 to any of the other nodes can be determined: five different paths, all from a single vector, an economy over listing five separate paths.
 
-Only node 1 is labeled at the start. The destination is just marked, and the procedure keeps working until it labels the destination; as soon as it does, it can stop, since a label is never revised, even with many nodes still unlabeled. On the whole U.S. road network, a route from Raleigh to Charlotte can stop as soon as Charlotte is labeled, with no need to consider all the nodes out west in California, and at that point the labels give the shortest distance from the starting point to each intermediate node labeled. Had there been a direct arc of length 5 from node 1 to node 6, for example, node 6 would have been labeled right after nodes 1, 3 and 2, since its 5 would be less than the distances then held by nodes 4 and 5, and the procedure would have stopped with those two left unlabeled. An arc of length zero causes no trouble either, as where two facilities are at the same location: the procedure would definitely use it.
+Only node 1 is labeled at the start. The destination is given, and the procedure keeps working until it labels the destination; as soon as it does, it can stop, since a label is never revised, even with many nodes still unlabeled. On the whole U.S. road network, a route from Raleigh to Charlotte can stop as soon as Charlotte is labeled, with no need to consider all the nodes out west in California, and at that point the labels give the shortest distance from the starting point to each intermediate node labeled. Had there been a direct arc of length 5 from node 1 to node 6, for example, node 6 would have been labeled right after nodes 1, 3 and 2, since its 5 would be less than the distances then held by nodes 4 and 5, and the procedure would have stopped with those two left unlabeled. An arc of length zero causes no trouble either, as where two facilities are at the same location: the procedure would definitely use it.
 
 Example 1(b): In Julia
 

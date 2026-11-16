@@ -729,7 +729,7 @@ Example 3(a): What the UFL opens, capacity ignored
 
 Determine how many machines uncapacitated facility location opens and where, using every ZIP centroid as both a customer and a candidate site.
 
-Five cities can be solved by hand. A real instance cannot, and it is where the heuristics earn their place. The amount of data is small enough that the arrays holding it can be created directly in Julia.
+Five cities can be solved by hand. A real instance cannot, and it is where the heuristics justify their place. The amount of data is small enough that the arrays holding it can be created directly in Julia.
 
 ```julia
 # Code block 13: EMCA's customers
@@ -864,7 +864,7 @@ Example 3(c): How many machines capacity requires
 
 Determine the number of machines at which no machine is over its capacity, and what that feasibility costs against the throughput-feasible minimum.
 
-The obvious engineering response is to keep adding machines until no machine is over its capacity. Setting that up is a short loop, and this is where a language like Julia earns its place in the course: an experiment that would be tedious by hand is a dozen lines, and its whole history collects in a DataFrame that can be read at a glance.
+The obvious engineering response is to keep adding machines until no machine is over its capacity. Setting that up is a short loop, and this is where a language like Julia justifies its place in the course: an experiment that would be tedious by hand is a dozen lines, and its whole history collects in a DataFrame that can be read at a glance.
 
 ```julia
 # Code block 18: raise the machine count until none is over capacity

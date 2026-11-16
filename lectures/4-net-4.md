@@ -1510,7 +1510,7 @@ With nothing charged for a switchover, Model 4 is Model 3, and its cost is Ex. 2
 
 The first problem, Ex. 2, differs from this one only in having no switchover costs, so with those costs set to zero the model should give the same result, a way of checking that it works correctly. That is the logic of getting the first model working: without switchover costs, it is a baseline known to work, and it too should be checked. Other parts can be checked the same way. With the inventory cost set to zero, the solution should be the same as one that does not include inventory at all, whose cost is just the sum of the demand times the sum of the production costs, with nothing additional. Whatever edge case or extreme result can be thought of to verify a piece of the system gives more confidence as pieces are added to it, and for math programming that is more important than almost anything.
 
-That sum is quick to do by hand. The plan has to make 302 tons of product 1, through stages costing \$12, \$75 and \$35 a ton, and the 163 tons of product 2 less the 31 held, 132 tons, through stages costing \$20, \$130 and \$60, so its production cost by hand is:
+That sum is quick to do by hand. The plan has to make 302 tons of product 1, through stages that cost \$12, \$75 and \$35 a ton, and the 163 tons of product 2 less the 31 held, 132 tons, through stages that cost \$20, \$130 and \$60, so its production cost by hand is:
 
 $$
 302\,(12 + 75 + 35) + 132\,(20 + 130 + 60) = 36{,}844 + 27{,}720 = 64{,}564
@@ -1781,10 +1781,10 @@ secs = @elapsed r5 = prodinv_switch(cᵖ, cʷ, cⁱ, d, u, z⁰, LBʸ, UBʸ)
 
 ```text
 r5.TC = 149745.64188911687
-round(Int, secs) = 58
+round(Int, secs) = 57
 ```
 
-Here the solve takes about a minute, 58 seconds on this page’s render. Code block 30 finds the plan’s production, inventory and switchover costs as Code block 22 does for Ex. 3, and Code block 31 adds them and checks the total against the problem’s published solution:
+Here the solve takes about a minute, 57 seconds on this page’s render. Code block 30 finds the plan’s production, inventory and switchover costs as Code block 22 does for Ex. 3, and Code block 31 adds them and checks the total against the problem’s published solution:
 
 ```julia
 # Code block 30: the production, inventory and switchover costs

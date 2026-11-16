@@ -656,7 +656,7 @@ Solving report
   Primal bound      30
   Dual bound        30
   Gap               0% (tolerance: 0.01%)
-  P-D integral      0.000427668056791
+  P-D integral      0.000146121303386
   Solution status   feasible
                     30 (objective)
                     0 (bound viol.)
@@ -679,7 +679,7 @@ The table in the middle of that output is the same search, run by the solver. Be
 
 In general none of this is wanted. set_silent is the normal setting, as it is on every other model in this lecture: the result is what matters and a real model’s log runs to thousands of lines. The two attributes above exist only to make a search visible on a problem too small to need one, and the model was declared a second time because re-solving the first would have handed the solver its own previous answer to start from, which is again no search at all.
 
-Two settings do matter on a model that is not small, and both appear later in the course. A time limit, set_time_limit_sec(m, 60.0), stops the search and returns the best solution found so far, with termination_status reporting TIME_LIMIT rather than OPTIMAL, and Sec. 4’s bin packing is where it earns its keep. A gap tolerance stops it earlier on purpose: as Sec. 1.3 says, in many applications the search is stopped when the relative gap falls below one percent, and relative_gap(m) is what that is measured against. A MILP that returns at the time limit has still returned something usable, which is the practical difference between it and an LP.
+Two settings do matter on a model that is not small, and both appear later in the course. A time limit, set_time_limit_sec(m, 60.0), stops the search and returns the best solution found so far, with termination_status reporting TIME_LIMIT rather than OPTIMAL, and Sec. 4’s bin packing is where it justifies itself. A gap tolerance stops it earlier on purpose: as Sec. 1.3 says, in many applications the search is stopped when the relative gap falls below one percent, and relative_gap(m) is what that is measured against. A MILP that returns at the time limit has still returned something usable, which is the practical difference between it and an LP.
 
 ### 1.4 MILP solvers
 
@@ -874,7 +874,7 @@ The implementation is Eq. 4 and nothing else: $y$ is binary, the linking constra
 
 Example 2: Five I-40 cities as a MILP
 
-Determine the sites and the total cost for the five cities of Lecture 2.4, which are Asheville, Statesville, Greensboro, Raleigh and Wilmington, at mile markers 50, 150, 220, 295 and 420 along I-40, each with unit demand and costing 150, 200, 150, 150 and 200 to establish, and determine whether the answer its heuristics reached is the best one.
+Determine the sites and the total cost for the five cities of Lecture 2.4, which are Asheville, Statesville, Greensboro, Raleigh and Wilmington, at mile markers 50, 150, 220, 295 and 420 along I-40, each with unit demand and a cost of 150, 200, 150, 150 and 200 to establish, and determine whether the answer its heuristics reached is the best one.
 
 ```julia
 # Code block 13: the five I-40 cities of lecture 2.4, through the model
@@ -1315,7 +1315,7 @@ Figure 6: The largest packing of the same six objects. No object lies in two cho
 
 Example 5: Six objects and five subsets
 
-Determine the smallest collection of the five subsets whose union is all six objects, where the subsets are $M_1 = \{1,2\}$, $M_2 = \{1,4,5\}$, $M_3 = \{3,5\}$, $M_4 = \{2,3,6\}$ and $M_5 = \{6\}$, each costing the same.
+Determine the smallest collection of the five subsets whose union is all six objects, where the subsets are $M_1 = \{1,2\}$, $M_2 = \{1,4,5\}$, $M_3 = \{3,5\}$, $M_4 = \{2,3,6\}$ and $M_5 = \{6\}$, each at the same cost.
 
 Fig. 5, drawn above, is this instance. Mi holds the five subsets it draws, and the model wants them as the matrix $\mathbf{A}$ instead.
 
@@ -1641,7 +1641,7 @@ prt(grow)
 1       20       420     6     0.00
 2       50     2,550    15     0.20
 3      100    10,100    31     1.09
-4      200    40,200    61     9.57
+4      200    40,200    61     8.84
 ```
 
 Ten times the objects is a hundred times the variables and rather more than a hundred times the work. Sixty seconds covers two hundred objects several times over and three hundred comfortably, and stops somewhere past that rather than running all afternoon on an instance nobody meant to pose. A limit that is never reached costs nothing, which is the argument for always setting one.
@@ -1666,17 +1666,17 @@ prt(loose)
 ```text
     gap  bins  seconds
 ──────────────────────
-  exact    61     9.30
-     1%    61     9.07
-     2%    62     5.95
-     5%    62     5.77
+  exact    61     8.87
+     1%    61     8.84
+     2%    62     5.51
+     5%    62     5.65
 ```
 
 NoteReading a solve that stopped early
 
 Whichever setting ends the search, the model still holds an answer and the way to tell what kind of answer it is does not change. termination_status(bp) returns OPTIMAL when the search finished, TIME_LIMIT when the clock ran out, and OBJECTIVE_LIMIT when a tolerance was reached; relative_gap(bp) says how far from proven the incumbent is, and has_values(bp) says whether there is an incumbent at all, which on a hard instance in a short window there may not be. An answer returned at the time limit is a feasible packing and is usually a good one; what it is not is a proof, and the gap is the size of what is unproven.
 
-Where a heuristic earns its place is the other way round from set covering. Heuristics are only needed when it is not feasible to otherwise find an optimal solution. Where realistic-size instances of a problem can be formulated as a MILP and easily solved, for example the set covering problem, there is no need to consider the use of heuristics; but in the case of bin packing, even relatively small instances of size 200 were difficult BIPs to solve and thus the use of a heuristic is helpful. Also, in some cases like bin packing, the heuristic solution can be used as an initial incumbent solution to improve the effectiveness of the BIP.
+Where a heuristic justifies its place is the other way round from set covering. Heuristics are only needed when it is not feasible to otherwise find an optimal solution. Where realistic-size instances of a problem can be formulated as a MILP and easily solved, for example the set covering problem, there is no need to consider the use of heuristics; but in the case of bin packing, even relatively small instances of size 200 were difficult BIPs to solve and thus the use of a heuristic is helpful. Also, in some cases like bin packing, the heuristic solution can be used as an initial incumbent solution to improve the effectiveness of the BIP.
 
 The scale at which that happens is worth carrying, because it is nearer than it sounds. Two thousand objects is a small instance by the standards of a real packing problem, and the binary program is already slow on it; somewhere around twenty thousand, solving it this way stops being practical at all. The instance below has twenty.
 
