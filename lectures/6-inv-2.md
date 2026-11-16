@@ -2809,7 +2809,7 @@ Another version of the game records its metrics. In it, the actual customer dema
 
 ### Playing the game
 
-In class, each player runs one role, the retailer, the wholesaler, the distributor or the factory, under the rules of Table 5 (Ex. 10), for as many weeks as the class allows, typically 20. A role sees only its own stock on hand, its own backlog, the shipment that reaches it and the order that reaches it; only the retailer sees what the customers order. The one decision a role makes each week is how much to order from its supplier, and at the factory how much to brew.
+Two teams each play the retailer and the wholesaler. The distributor and the factory follow base stock (Ex. 10), ordering exactly what reaches them. The class plays 12 weeks. A role sees only its own stock on hand, its own backlog, the shipment that reaches it and the order that reaches it; only the retailer sees what the customers order. The one decision a role makes each week is how much to order from its supplier, and at the factory how much to brew.
 
 Each week runs in five steps, the five of the algorithm beergame in Ex. 10(b), and every role takes each step at the same time:
 
