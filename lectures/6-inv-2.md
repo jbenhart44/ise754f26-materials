@@ -418,7 +418,7 @@ $$
 \tag{5}
 $$
 
-with the demand arrival rate $r_a$, in units a period, rounded to a whole number, and the bound doubled whenever the best level found is the bound itself.
+with the demand arrival rate $r_a$, in units a period, rounded to a whole number, and the bound doubled whenever the best level found is the bound itself, as it is likely to be for a lead time of more than two periods, whose mean demand, $r_a t_e$, is then more than $2 r_a$.
 
 Example 1: Base stock by simulation
 
@@ -632,14 +632,14 @@ The cavalry study is Ladislaus von Bortkiewicz’s, whose 1898 book The Law of S
 
 #### Demand during a lead time
 
-The demand during a lead time, $D_L$, is then a Poisson count with mean $\mu = r_a t_e$. The probability of exactly $k$ demands during a lead time, and of $k$ or fewer, are
+The demand during a lead time, $D_L$, is then a Poisson count with mean $\mu = r_a t_e$. The probability of exactly $j$ demands during a lead time, and of $j$ or fewer, are
 
 $$
-\hphantom{\underset{\displaystyle F(k; \mu)}{\Pr(D_L}}\mathllap{\Pr(D_L} = \mathrlap{k) = \frac{e^{-\mu} \mu^{k}}{k!}, \qquad k = 0, 1, 2, \dots}\hphantom{\underset{\displaystyle \Pr(D_L \le k) = \sum_{j=0}^{k} \frac{e^{-\mu} \mu^{j}}{j!}}{k) = \frac{e^{-\mu} \mu^{k}}{k!}, \qquad k = 0, 1, 2, \dots}} \tag{6}
+\hphantom{\underset{\displaystyle F(j; \mu)}{\Pr(D_L}}\mathllap{\Pr(D_L} = \mathrlap{j) = \frac{e^{-\mu} \mu^{j}}{j!}, \qquad j = 0, 1, 2, \dots}\hphantom{\underset{\displaystyle \Pr(D_L \le j) = \sum_{\ell=0}^{j} \frac{e^{-\mu} \mu^{\ell}}{\ell!}}{j) = \frac{e^{-\mu} \mu^{j}}{j!}, \qquad j = 0, 1, 2, \dots}} \tag{6}
 $$
 
 $$
-\hphantom{\underset{\displaystyle F(k; \mu)}{\Pr(D_L}}\mathllap{F(k; \mu)} = \mathrlap{\Pr(D_L \le k) = \sum_{j=0}^{k} \frac{e^{-\mu} \mu^{j}}{j!}}\hphantom{\underset{\displaystyle \Pr(D_L \le k) = \sum_{j=0}^{k} \frac{e^{-\mu} \mu^{j}}{j!}}{k) = \frac{e^{-\mu} \mu^{k}}{k!}, \qquad k = 0, 1, 2, \dots}} \tag{7}
+\hphantom{\underset{\displaystyle F(j; \mu)}{\Pr(D_L}}\mathllap{F(j; \mu)} = \mathrlap{\Pr(D_L \le j) = \sum_{\ell=0}^{j} \frac{e^{-\mu} \mu^{\ell}}{\ell!}}\hphantom{\underset{\displaystyle \Pr(D_L \le j) = \sum_{\ell=0}^{j} \frac{e^{-\mu} \mu^{\ell}}{\ell!}}{j) = \frac{e^{-\mu} \mu^{j}}{j!}, \qquad j = 0, 1, 2, \dots}} \tag{7}
 $$
 
 where
@@ -649,14 +649,14 @@ where
 = $r_a t_e$
 - $r_a$ = demand arrival rate (units/period)
 - $t_e$ = lead time, constant, from order to receipt (period)
-- $F(k; \mu)$ = Poisson cumulative distribution function, mean $\mu$.
+- $F(j; \mu)$ = Poisson cumulative distribution function, mean $\mu$.
 
-By hand, both are computed one term at a time. Factored, each probability of Eq. 6 is the one before it times $\mu / k$,
+By hand, both are computed one term at a time. Factored, each probability of Eq. 6 is the one before it times $\mu / j$,
 
 $$
 \begin{aligned}
-\Pr(D_L = k) &= \frac{e^{-\mu} \mu^{k - 1}}{(k - 1)!} \cdot \frac{\mu}{k} \\
-&= \Pr(D_L = k - 1) \, \frac{\mu}{k}, \qquad k = 1, 2, \dots
+\Pr(D_L = j) &= \frac{e^{-\mu} \mu^{j - 1}}{(j - 1)!} \cdot \frac{\mu}{j} \\
+&= \Pr(D_L = j - 1) \, \frac{\mu}{j}, \qquad j = 1, 2, \dots
 \end{aligned}
 \tag{8}
 $$
@@ -665,8 +665,8 @@ starting from $\Pr(D_L = 0) = e^{-\mu}$, and each value of Eq. 7 is the one befo
 
 $$
 \begin{aligned}
-F(k; \mu) &= \sum_{j=0}^{k - 1} \frac{e^{-\mu} \mu^{j}}{j!} + \frac{e^{-\mu} \mu^{k}}{k!} \\
-&= F(k - 1; \mu) + \Pr(D_L = k), \qquad k = 1, 2, \dots
+F(j; \mu) &= \sum_{\ell=0}^{j - 1} \frac{e^{-\mu} \mu^{\ell}}{\ell!} + \frac{e^{-\mu} \mu^{j}}{j!} \\
+&= F(j - 1; \mu) + \Pr(D_L = j), \qquad j = 1, 2, \dots
 \end{aligned}
 \tag{9}
 $$
@@ -690,14 +690,14 @@ $$
 
 $$
 
-The probability of no demand during a lead time is Eq. 6 at $k = 0$, the first term of the sum in Eq. 7:
+The probability of no demand during a lead time is Eq. 6 at $j = 0$, the first term of the sum in Eq. 7:
 
 $$
 \Pr(D_L = 0) = e^{-0.75} = 0.47237
 
 $$
 
-Each later probability is the one before it times $\mu / k$, Eq. 8. The probability of one demand is
+Each later probability is the one before it times $\mu / j$, Eq. 8. The probability of one demand is
 
 $$
 \Pr(D_L = 1) = 0.47237 \times \tfrac{0.75}{1} = 0.35427
@@ -718,7 +718,7 @@ $$
 
 $$
 
-The probability of $k$ or fewer demands, $F(k; \mu)$ of Eq. 7, is the running sum of the terms, each value the one before it plus the next term, Eq. 9. The probability of none is the first term, $F(0; 0.75) = 0.47237$, and the probability of at most one adds the second:
+The probability of $j$ or fewer demands, $F(j; \mu)$ of Eq. 7, is the running sum of the terms, each value the one before it plus the next term, Eq. 9. The probability of none is the first term, $F(0; 0.75) = 0.47237$, and the probability of at most one adds the second:
 
 $$
 F(1; 0.75) = 0.47237 + 0.35427 = 0.82664
@@ -741,22 +741,22 @@ $$
 
 Without rounding the terms before adding them, the last is 0.99271.
 
-$\mu = 0.75$ units; $F(k; 0.75)$ = 0.47237, 0.82664, 0.95949, 0.99271 for $k$ = 0 to 3
+$\mu = 0.75$ units; $F(j; 0.75)$ = 0.47237, 0.82664, 0.95949, 0.99271 for $j$ = 0 to 3
 
 Example 2(b): In code
 
 Compute the same probabilities in Julia and compare them with Ex. 2(a).
 
-The cumulative distribution function of Eq. 7 is written as a function of $k$ and $\mu$, summing the same terms one at a time as Ex. 2(a) did, each probability from the one before it by Eq. 8 and the running sum by Eq. 9, and is used again in Secs. 2 to 4. Computed this way, no factorial is ever formed, which for 21 or more demands would be too large for Julia’s whole numbers:
+The cumulative distribution function of Eq. 7 is written as a function of $j$ and $\mu$, summing the same terms one at a time as Ex. 2(a) did, each probability from the one before it by Eq. 8 and the running sum by Eq. 9, and is used again in Secs. 2 to 4. Computed this way, no factorial is ever formed, which for 21 or more demands would be too large for Julia’s whole numbers:
 
 ```julia
-# Code block 9: F(k; μ), the probability of k or fewer, Poisson mean μ
-function poissoncdf(k, μ)
-    pj = exp(-μ)                  # Pr(D_L = 0)
-    F = pj                        # F(0; μ)
-    for j in 1:k
-        pj *= μ/j                 # Pr(D_L = j), from Pr(D_L = j - 1)
-        F += pj                   # F(j; μ), from F(j - 1; μ)
+# Code block 9: F(j; μ), the probability of j or fewer, Poisson mean μ
+function poissoncdf(j, μ)
+    pℓ = exp(-μ)                  # Pr(D_L = 0)
+    F = pℓ                        # F(0; μ)
+    for ℓ in 1:j
+        pℓ *= μ/ℓ                 # Pr(D_L = ℓ), from Pr(D_L = ℓ - 1)
+        F += pℓ                   # F(ℓ; μ), from F(ℓ - 1; μ)
     end
     return F
 end
@@ -766,23 +766,23 @@ end
 poissoncdf (generic function with 1 method)
 ```
 
-Code block 10 sets the example’s arrival rate and lead time and tabulates, for up to three demands during a lead time, the probability of each and $F(k; \mu)$:
+Code block 10 sets the example’s arrival rate and lead time and tabulates, for up to three demands during a lead time, the probability of each and $F(j; \mu)$:
 
 ```julia
 # Code block 10: demand during a lead time
 ra = 6                          # units/period, demand arrival rate
 te = 1/8                        # period, lead time
 μ = ra*te                       # units, mean demand during a lead time
-k = 0:3                         # demands during a lead time
+j = 0:3                         # demands during a lead time
 
-pk = exp(-μ) .* μ.^k ./ factorial.(k)  # Pr(D_L = k)
-F = poissoncdf.(k, μ)                  # F(k; μ)
-prt([pk F]; rows = k, cols = ["pk", "F"], row_title = "k",
+pj = exp(-μ) .* μ.^j ./ factorial.(j)  # Pr(D_L = j)
+F = poissoncdf.(j, μ)                  # F(j; μ)
+prt([pj F]; rows = j, cols = ["pj", "F"], row_title = "j",
     fracdig = 5, allfrac = 5)
 ```
 
 ```text
-k       pk        F
+j       pj        F
 ───────────────────
 0  0.47237  0.47237
 1  0.35427  0.82664
@@ -795,30 +795,30 @@ The code reproduces Ex. 2(a) to five places, and its $F(3; 0.75)$, carrying ever
 Show the code that draws this figure
 
 ```julia
-# Code block 11: Pr(D_L = k) and F(k; μ) for up to six demands
+# Code block 11: Pr(D_L = j) and F(j; μ) for up to six demands
 cdfc = colorant"#1e8a3c"                 # a cumulative probability
-kk = 0:6                                 # demands during a lead time
-pk = exp(-μ) .* μ.^kk ./ factorial.(kk)  # Pr(D_L = k)
+jj = 0:6                                 # demands during a lead time
+pj = exp(-μ) .* μ.^jj ./ factorial.(jj)  # Pr(D_L = j)
 fig = Figure(size = (600, 300))
-ax = Axis(fig[1, 1]; xlabel = L"\text{Demands during a lead time, } k",
+ax = Axis(fig[1, 1]; xlabel = L"\text{Demands during a lead time, } j",
           ylabel = "Probability", xlabelsize = 15, ylabelsize = 15,
-          xticklabelsize = 13, yticklabelsize = 13, xticks = kk)
-barplot!(ax, kk, pk; color = bluec, label = L"\Pr(D_L = k)")
-scatterlines!(ax, kk, poissoncdf.(kk, μ); color = cdfc,
-              markersize = 8, label = L"F(k;\,\mu)")
-lbl = string.(round.(pk[1:4], digits = 3))
-text!(ax, kk[1:3], pk[1:3]; text = lbl[1:3], color = :white,
+          xticklabelsize = 13, yticklabelsize = 13, xticks = jj)
+barplot!(ax, jj, pj; color = bluec, label = L"\Pr(D_L = j)")
+scatterlines!(ax, jj, poissoncdf.(jj, μ); color = cdfc,
+              markersize = 8, label = L"F(j;\,\mu)")
+lbl = string.(round.(pj[1:4], digits = 3))
+text!(ax, jj[1:3], pj[1:3]; text = lbl[1:3], color = :white,
       align = (:center, :top), offset = (0, -4), fontsize = 13)
-text!(ax, kk[4], pk[4]; text = lbl[4], align = (:center, :bottom),
+text!(ax, jj[4], pj[4]; text = lbl[4], align = (:center, :bottom),
       offset = (0, 3), fontsize = 13)
 ylims!(ax, 0, 1.12)
 axislegend(ax; position = :rc, labelsize = 13)
 fig
 ```
 
-Figure 4: The probability of exactly $k$ demands during a lead time, with the four of Ex. 2(a) labeled, and of $k$ or fewer, $F(k; \mu)$, for a Poisson mean of 0.75.
+Figure 4: The probability of exactly $j$ demands during a lead time, with the four of Ex. 2(a) labeled, and of $j$ or fewer, $F(j; \mu)$, for a Poisson mean of 0.75.
 
-$\mu$ = 0.75 units; $F(k; \mu)$ = 0.47237, 0.82664, 0.95949, 0.99271 for $k$ = 0 to 3
+$\mu$ = 0.75 units; $F(j; \mu)$ = 0.47237, 0.82664, 0.95949, 0.99271 for $j$ = 0 to 3
 
 ### Average on hand for any demand
 
@@ -829,11 +829,11 @@ Average inventory $= \sum_j \Pr(\text{unit } j \text{ is on the shelf})$, for an
 Number the $q_{\max}$ units in the order they will be used. Unit $j$ is still on the shelf exactly when fewer than $j$ units were demanded during the lead time, so $\Pr(\text{unit } j \text{ on the shelf}) = \Pr(D_L \le j - 1) = F(j - 1)$. Inventory is a count of units present, and the average of a count is the sum of each unit’s probability of being present:
 
 $$
-\bar{q} ( q_{\max} ) = \left\{ \begin{array}{l} \text{expected units of } q_{\max} \text{ left after} \\ \text{the demand during a lead time} \\[4pt] \mathbb{E}[ ( q_{\max} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\max} - 1} F ( k ) \end{array} \right.
+\bar{q} ( q_{\max} ) = \left\{ \begin{array}{l} \text{expected units of } q_{\max} \text{ left after} \\ \text{the demand during a lead time} \\[4pt] \mathbb{E}[ ( q_{\max} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\max} - 1} F ( j ) \end{array} \right.
 \tag{10}
 $$
 
-- $F(k)$ = probability of $k$ or fewer demands during a lead time, $\Pr(D_L \le k)$, for any distribution of $D_L$; for Poisson demand, $F(k; \mu)$ of Eq. 7
+- $F(j)$ = probability of $j$ or fewer demands during a lead time, $\Pr(D_L \le j)$, for any distribution of $D_L$; for Poisson demand, $F(j; \mu)$ of Eq. 7
 - $\mathbb{E}[\,\cdot\,]$ = expected value, the average over the distribution of $D_L$
 - $(x)^{+}$ = positive part of $x$
 = $\max\{x, 0\}$.
@@ -924,7 +924,7 @@ Table 3: The average inventory and the two stockout probabilities, and which of 
 
 | Measure | Formula | Needs Poisson? |
 |---|---|---|
-| Average inventory | $\sum_{k=0}^{q_{\max}-1} F(k)$ | No |
+| Average inventory | $\sum_{j=0}^{q_{\max}-1} F(j)$ | No |
 | Fraction of time with none | $\Pr(D_L \ge q_{\max}) = 1 - F(q_{\max} - 1)$ | No |
 | Fraction of customers out | $1 - F(q_{\max} - 1)$ | Yes (PASTA) |
 
@@ -974,7 +974,7 @@ Figure 6: Units on hand, determined by the simulation, in blue, with a demand ex
 
 For Poisson demand the two agree, which is PASTA: in Ex. 1(a), 0.0336 of the demands are lost and none is on hand 0.0336 of the time. That is why, for Poisson demand, the customers’ stockout probability can be read off the clock, Eq. 11 from the end of the last row of Fig. 5, without following the customers at all. For other demand the two part. With a demand exactly every 1/6 period, evenly spaced, the extreme of arrivals smoother than Poisson, the shelf of Fig. 6 is empty 75% of the time, yet no demand finds it empty; with demand burstier than Poisson, such as the bakery’s of Lecture 6.1, customers see more stockouts than the clock (Ex. 5(b)). On Lecture 1.3’s scale of variability these are $c^2 < 1$, $c^2 = 1$ and $c^2 > 1$ (Eq. 2 in Lecture 1.3), and Poisson is the dividing line.
 
-No Logjam function computes either the lost sales or backorder models, so their implementations for Poisson demand are written out here, with poissoncdf of Code block 9 as $F(k; \mu)$:
+No Logjam function computes either the lost sales or backorder models, so their implementations for Poisson demand are written out here, with poissoncdf of Code block 9 as $F(j; \mu)$:
 
 Model 1 implementation: Poisson demand
 
@@ -982,7 +982,7 @@ Model 1 implementation: Poisson demand
 # Model: base stock with lost sales, Poisson demand, constant lead time
 # Fraction out of stock, average on hand, total profit, best level
 pi0(qmax, μ) = qmax == 0 ? 1.0 : 1 - poissoncdf(qmax - 1, μ)
-qbar(qmax, μ) = sum(poissoncdf(k, μ) for k in 0:qmax-1; init = 0.0)
+qbar(qmax, μ) = sum(poissoncdf(j, μ) for j in 0:qmax-1; init = 0.0)
 TP(qmax; h = h, ra = ra, μ = μ) =
     (p - c)*(1 - pi0(qmax, μ))*ra - c*h*qbar(qmax, μ)
 maxTP(qmaxs; h = h, ra = ra, μ = μ) =
@@ -1003,12 +1003,12 @@ Model 2 implementation: Poisson demand
 ```julia
 # Model: base stock with backorders, Poisson demand, constant lead time
 # Total profit with the delay discount on the fraction backordered
-TPbo(qmax; g = g) =
+TPbo(qmax; g = g, h = h, ra = ra, μ = μ) =
     (p - c)*(1 - pi0(qmax, μ)*g*te)*ra - c*h*qbar(qmax, μ)
 
 ```
 
-- 1 pi0 and qbar are those of Model 1’s implementation for Poisson demand, exact here, since every stockout is backordered. The delay discount factor is a keyword argument, the example’s unless another is given, as Ex. 3(c) gives others.
+- 1 pi0 and qbar are those of Model 1’s implementation for Poisson demand, exact here, since every stockout is backordered. The delay discount factor is a keyword argument, the example’s unless another is given, as Ex. 3(c) gives others, and so are the carrying rate, arrival rate and mean demand during a lead time, as in TP.
 
 ```text
 TPbo (generic function with 1 method)
@@ -1128,7 +1128,7 @@ qmax        F      pi0      qbar        TP      TPbo
 
 The simulation of Ex. 1(a) and these formulas are two methods for the same quantities, a Triangulate check of Lecture 1.2. With backorders they agree: the simulated fraction out of stock, 0.0405, and average on hand, 2.2572, are the formulas’ 0.0405 and 2.2585 to within the sampling error of the simulation. With lost sales they do not: the simulated fraction lost, 0.0336, is below 0.0405, and the simulated average on hand, 2.2739, is a little above 2.2585. With backorders, every demand orders a replacement, so the units on order are the demand during a lead time, $D_L$, a Poisson count with mean $\mu$, and a demand is out of stock exactly when $D_L \ge q_{\max}$, as Eq. 11 has it. With lost sales, a demand that finds none on hand orders nothing, so the units on order never exceed $q_{\max}$, and all $q_{\max}$ of them are on order less often. The best level is 3 either way (Ex. 1(b)).
 
-Row 4, $q_{\max} = 3$, is Ex. 3(a)’s calculation. No level can make more than $(p - c) r_a$, the profit of selling every unit of demand with none held, which is Lecture 6.1’s total operating profit of perfect prediction (Eq. 16 in Lecture 6.1) per period, and Code block 15 compares the best level of each model with it:
+Row 4, $q_{\max} = 3$, is Ex. 3(a)’s calculation; without rounding $\pi_0$ to 0.04051 before multiplying, its total profit is \$15.23825, not the \$15.23817 by hand. No level can make more than $(p - c) r_a$, the profit of selling every unit of demand with none held, which is Lecture 6.1’s total operating profit of perfect prediction (Eq. 16 in Lecture 6.1) per period, and Code block 15 compares the best level of each model with it:
 
 ```julia
 # Code block 15: the best levels, and their shares of perfect prediction
@@ -1345,7 +1345,7 @@ TPold = mean(pL*min(q61, x) - cL*q61 for x in n[1:N])  # $/day
 (S = 350, TP = 776.22, TP_old = 730.76)
 ```
 
-The best level is 350 loaves, at a total profit of \$776.22 a day. On the same days the old recipe makes \$730.76, so the new recipe is worth \$45.46 a day more, even with each loaf taking a day to produce: Lee should adopt it.
+The best level is 350 loaves, at a total profit of \$776.22 a day. On the same days the old recipe makes \$730.76, so the new recipe is worth \$45.46 a day more, even with each loaf taking a day to produce: Lee should adopt it. Neither recipe can make more than $(p - c) r_a$, every loaf demanded sold with none held, \$872.31 a day, a Bounds check of Lecture 1.2.
 
 Best level 350 loaves, at a total profit of \$776.22 a day against \$730.76 with the old recipe: adopt the new recipe
 
@@ -1795,7 +1795,7 @@ with the other symbols as in Model 3’s formulation, and
 - $g$ = delay discount factor (1/period)
 - $t_{e}$ = lead time, taken as the time a backordered demand waits (period).
 
-As for base stock, Eq. 12 and Eq. 13 differ in the cost of a stockout: the whole unit profit with a lost sale, and with a backorder the delay discount, the share $g \, t_e$ of it (Model 2).
+As for base stock, Eq. 12 and Eq. 13 differ in the cost of a stockout: the whole unit profit with a lost sale, and with a backorder the delay discount, the share $g \, t_e$ of it (Model 2). Constraint (a) of each bounds the search, as Eq. 5 does for base stock, not anything in the system: a best order quantity at $q_{o,\max}$ says only that $\beta$ is too small, and $\beta$ is raised.
 
 ### Simulation
 
@@ -1883,7 +1883,7 @@ q^{*} = \sqrt{\frac{2 r_a \, c_o}{c \, h}} = \sqrt{\frac{2(6)(2)}{3(0.3)}} = 5.1
 
 $$
 
-and with $\beta = 2$ the largest order quantity to try, Eq. 23, is
+and with $\beta = 2$ the largest order quantity to try, constraint (a) of Model 3, is
 
 $$
 q_{o,\max} = \lceil 2(5.16398) \rceil = \lceil 10.32796 \rceil = 11 \text{ units}
@@ -2002,21 +2002,23 @@ TPᵒrpbosim, qoᵒbosim, qminᵒbosim =
 (12.35654981925875, 7, 0)
 ```
 
-Best policy by simulation with lost sales $q_o^{*} =$ 6 units and $q_{\min}^{*} =$ 1 units, at a total profit of \$11.98 per period; with backorders 7 and 0 units, at \$12.36
+Neither best policy makes more than $(p - c) r_a$, every unit demanded sold with none held and no order placed, \$18 a period, a Bounds check of Lecture 1.2, and Ex. 7(b) checks both against the formulas for Poisson demand.
+
+Best policy by simulation with lost sales $q_o^{*} =$ 6 units and $q_{\min}^{*} =$ 1, at a total profit of \$11.98 per period; with backorders 7 and 0 units, at \$12.36
 
 ### Poisson demand
 
 As for base stock, Poisson demand gives the simulation’s measures without running it, because its measures have simple formulas; the simulation before it handles any other demand or lead time. For Poisson demand and a constant lead time, both measures of either the lost sales or backorder models are base stock’s, Eq. 11 and Eq. 10, averaged over the $q_o$ levels, $q_{\min} + 1$ to $q_{\min} + q_o$, that the inventory position passes through, each stated in words over its formula:
 
 $$
-\hphantom{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{o} , q_{\min} )}}\mathllap{\pi_{0}\mkern-1.5mu( q_{o} , q_{\min} )} = \mathrlap{\left\{ \begin{array}{l} \text{base stock's } \pi_{0} \text{ averaged over} \\ \text{the levels } q_{\min} + 1 \text{ to } q_{\min} + q_{o} \\[4pt] \dfrac{1}{q_{o}} \sum_{j = 1}^{q_{o}} \Bigl[ 1 - F ( q_{\min} + j - 1 ; \mu ) \Bigr] \end{array} \right.}\hphantom{\underset{\displaystyle \left\{ \begin{array}{l} \text{base stock's } \bar{q} \text{ averaged} \\ \text{over the same levels} \\[4pt] \dfrac{1}{q_{o}} \sum_{j = 1}^{q_{o}} \; \sum_{k = 0}^{q_{\min} + j - 1} F ( k ; \mu ) \end{array} \right.}{\left\{ \begin{array}{l} \text{base stock's } \pi_{0} \text{ averaged over} \\ \text{the levels } q_{\min} + 1 \text{ to } q_{\min} + q_{o} \\[4pt] \dfrac{1}{q_{o}} \sum_{j = 1}^{q_{o}} \Bigl[ 1 - F ( q_{\min} + j - 1 ; \mu ) \Bigr] \end{array} \right.}} \tag{17}
+\hphantom{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{o} , q_{\min} )}}\mathllap{\pi_{0}\mkern-1.5mu( q_{o} , q_{\min} )} = \mathrlap{\left\{ \begin{array}{l} \text{base stock's } \pi_{0} \text{ averaged over} \\ \text{the levels } q_{\min} + 1 \text{ to } q_{\min} + q_{o} \\[4pt] \dfrac{1}{q_{o}} \sum_{\ell = 1}^{q_{o}} \Bigl[ 1 - F ( q_{\min} + \ell - 1 ; \mu ) \Bigr] \end{array} \right.}\hphantom{\underset{\displaystyle \left\{ \begin{array}{l} \text{base stock's } \bar{q} \text{ averaged} \\ \text{over the same levels} \\[4pt] \dfrac{1}{q_{o}} \sum_{\ell = 1}^{q_{o}} \; \sum_{j = 0}^{q_{\min} + \ell - 1} F ( j ; \mu ) \end{array} \right.}{\left\{ \begin{array}{l} \text{base stock's } \pi_{0} \text{ averaged over} \\ \text{the levels } q_{\min} + 1 \text{ to } q_{\min} + q_{o} \\[4pt] \dfrac{1}{q_{o}} \sum_{\ell = 1}^{q_{o}} \Bigl[ 1 - F ( q_{\min} + \ell - 1 ; \mu ) \Bigr] \end{array} \right.}} \tag{17}
 $$
 
 $$
-\hphantom{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{o} , q_{\min} )}}\mathllap{\bar{q} ( q_{o} , q_{\min} )} = \mathrlap{\left\{ \begin{array}{l} \text{base stock's } \bar{q} \text{ averaged} \\ \text{over the same levels} \\[4pt] \dfrac{1}{q_{o}} \sum_{j = 1}^{q_{o}} \; \sum_{k = 0}^{q_{\min} + j - 1} F ( k ; \mu ) \end{array} \right.}\hphantom{\underset{\displaystyle \left\{ \begin{array}{l} \text{base stock's } \bar{q} \text{ averaged} \\ \text{over the same levels} \\[4pt] \dfrac{1}{q_{o}} \sum_{j = 1}^{q_{o}} \; \sum_{k = 0}^{q_{\min} + j - 1} F ( k ; \mu ) \end{array} \right.}{\left\{ \begin{array}{l} \text{base stock's } \pi_{0} \text{ averaged over} \\ \text{the levels } q_{\min} + 1 \text{ to } q_{\min} + q_{o} \\[4pt] \dfrac{1}{q_{o}} \sum_{j = 1}^{q_{o}} \Bigl[ 1 - F ( q_{\min} + j - 1 ; \mu ) \Bigr] \end{array} \right.}} \tag{18}
+\hphantom{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{o} , q_{\min} )}}\mathllap{\bar{q} ( q_{o} , q_{\min} )} = \mathrlap{\left\{ \begin{array}{l} \text{base stock's } \bar{q} \text{ averaged} \\ \text{over the same levels} \\[4pt] \dfrac{1}{q_{o}} \sum_{\ell = 1}^{q_{o}} \; \sum_{j = 0}^{q_{\min} + \ell - 1} F ( j ; \mu ) \end{array} \right.}\hphantom{\underset{\displaystyle \left\{ \begin{array}{l} \text{base stock's } \bar{q} \text{ averaged} \\ \text{over the same levels} \\[4pt] \dfrac{1}{q_{o}} \sum_{\ell = 1}^{q_{o}} \; \sum_{j = 0}^{q_{\min} + \ell - 1} F ( j ; \mu ) \end{array} \right.}{\left\{ \begin{array}{l} \text{base stock's } \pi_{0} \text{ averaged over} \\ \text{the levels } q_{\min} + 1 \text{ to } q_{\min} + q_{o} \\[4pt] \dfrac{1}{q_{o}} \sum_{\ell = 1}^{q_{o}} \Bigl[ 1 - F ( q_{\min} + \ell - 1 ; \mu ) \Bigr] \end{array} \right.}} \tag{18}
 $$
 
-with $F$ and $\mu$ as in Eq. 11 and Eq. 10. With backorders, each unit of demand lowers the inventory position by one, and each order placed at $q_{\min}$ raises it by $q_o$, to $q_{\min} + q_o$. Between orders, then, the position spends one demand at each of the levels $q_{\min} + q_o$ down to $q_{\min} + 1$, each equally often, and at each level the reorder point is base stock at that level: the units on hand when a demand arrives are the position a lead time earlier, $y$, less the demand during the lead time, so the demand finds none on hand when $D_L \ge y$, with probability $1 - F(y - 1; \mu)$, base stock’s Eq. 11 at $q_{\max} = y$. Each level then accounts for the same share of the demands, $1/q_o$, so the reorder point’s measures are base stock’s averaged over the $q_o$ levels, $y = q_{\min} + j$ for $j = 1$ to $q_o$, the sums over $j$ in Eq. 17 and Eq. 18: by hand, the average of $q_o$ rows of Ex. 3’s table. With lost sales a lost demand leaves the position as it was, so the averages are an approximation, as base stock’s formulas are.
+with $F$ and $\mu$ as in Eq. 11 and Eq. 10. With backorders, each unit of demand lowers the inventory position by one, and each order placed at $q_{\min}$ raises it by $q_o$, to $q_{\min} + q_o$. Between orders, then, the position spends one demand at each of the levels $q_{\min} + q_o$ down to $q_{\min} + 1$, each equally often, and at each level the reorder point is base stock at that level: the units on hand when a demand arrives are the position a lead time earlier, $y$, less the demand during the lead time, so the demand finds none on hand when $D_L \ge y$, with probability $1 - F(y - 1; \mu)$, base stock’s Eq. 11 at $q_{\max} = y$. Each level then accounts for the same share of the demands, $1/q_o$, so the reorder point’s measures are base stock’s averaged over the $q_o$ levels, $y = q_{\min} + \ell$ for $\ell = 1$ to $q_o$, the sums over $\ell$ in Eq. 17 and Eq. 18: by hand, the average of $q_o$ rows of Ex. 3’s table. With lost sales a lost demand leaves the position as it was, so the averages are an approximation, as base stock’s formulas are.
 
 NoteCounted cycle by cycle
 
@@ -2030,23 +2032,23 @@ $$
 where
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\pi_{0}\mkern-1.5mu( q_{\min} )} = \mathrlap{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{19}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\pi_{0}\mkern-1.5mu( q_{\min} )} = \mathrlap{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{19}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{\text{safety}}\mkern-1.5mu( q_{\min} )} = \mathrlap{\mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{20}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{\text{safety}}\mkern-1.5mu( q_{\min} )} = \mathrlap{\mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{20}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\bar{q} ( q_{o} , q_{\min} )} = \mathrlap{q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{21}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{\bar{q} ( q_{o} , q_{\min} )} = \mathrlap{q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{21}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{r_{o}\mkern-1.5mu( q_{o} , q_{\min} )} = \mathrlap{\frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{22}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{r_{o}\mkern-1.5mu( q_{o} , q_{\min} )} = \mathrlap{\frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{22}
 $$
 
 $$
-\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{o , \max}} = \mathrlap{\left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{23}
+\hphantom{\underset{\displaystyle q_{o , \max}}{\underset{\displaystyle r_{o}\mkern-1.5mu( q_{o} , q_{\min} )}{\underset{\displaystyle \bar{q} ( q_{o} , q_{\min} )}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} )}{\pi_{0}\mkern-1.5mu( q_{\min} )}}}}}\mathllap{q_{o , \max}} = \mathrlap{\left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}\hphantom{\underset{\displaystyle \left\lceil \beta \sqrt{\frac{2 c_{o} \, r_{a}}{c \, h}} \right\rceil , \quad \beta \in [ 2 , 4 ] \text{ (maximum } q_{o} )}{\underset{\displaystyle \frac{( 1 - \pi_{0} ) r_{a}}{q_{o}} \text{ (average order rate)}}{\underset{\displaystyle q_{\text{safety}}\mkern-1.5mu( q_{\min} ) + \frac{q_{o}}{2} \text{ (average on-hand inventory)}}{\underset{\displaystyle \mathbb{E}[ ( q_{\min} - D_{L} ) ^{+} ] = \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu )}{\Pr ( D_{L} \mathrel{>} q_{\min} ) = 1 - F ( q_{\min} ; \mu )}}}}} \tag{23}
 $$
 
 The assumptions are the same as those of the base stock model for Poisson demand and constant lead time.
@@ -2061,7 +2063,7 @@ NoteBase stock and the reorder point, side by side
 
 Basically the same model as base stock, with some things added for the reorder feature, the reorder point is best thought of as an incremental extension of base stock. Service is controlled in base stock by $q_{\max}$ and in the reorder point by $q_{\min}$, two different sides of the equation for the probability of a lost sale, a customer whose demand is not satisfied: one minus the cumulative distribution function at $q_{\min}$ for the reorder point, against one minus it at $q_{\max} - 1$ for base stock. The average on hand is calculated two different ways, base stock’s directly as the sum of cumulative probabilities and the reorder point’s as safety stock plus cycle stock, and the average order rates differ too. One thing base stock leaves off the table is the cost of ordering, assumed to be zero since it entered no calculation. If ordering one unit at a time cost enough, it could wipe out the profit, and to be exact it could be added to base stock’s total profit. In most cases it changes nothing, since orders are taken to be delivered all the time, so it is effectively zero and left off, but this is how it would be included.
 
-Service is controlled by $q_{\max}$ (base-stock) or $q_{\min}$ (reorder-point) via the tail of $D_{L}$ through the cumulative distribution function:
+The reorder-point cases below are the cycle forms of Eq. 19 and Eq. 21; Model 3 evaluates them as the averages of Eq. 17 and Eq. 18, which at $q_o = 1$ are the base-stock cases. Service is controlled by $q_{\max}$ (base-stock) or $q_{\min}$ (reorder-point) via the tail of $D_{L}$ through the cumulative distribution function:
 
 $$
 \pi_{0} = \begin{cases} 1 - F ( q_{\max} - 1 ; \mu ) , & \text{(base-stock)} \\ 1 - F ( q_{\min} ; \mu ) , & \text{(reorder-point)} \end{cases}
@@ -2069,7 +2071,7 @@ $$
 $$
 
 $$
-\begin{aligned} &\text{Avg on-hand inv: } \\ &\bar{q} = \begin{cases} \sum_{k = 0}^{q_{\max} - 1} F ( k ; \mu ) , & \text{(base-stock)} \\ \sum_{k = 0}^{q_{\min} - 1} F ( k ; \mu ) + \dfrac{q_{o}}{2} , & \text{(reorder-point: safety + cycle stock)} \end{cases} \end{aligned}
+\begin{aligned} &\text{Avg on-hand inv: } \\ &\bar{q} = \begin{cases} \sum_{j = 0}^{q_{\max} - 1} F ( j ; \mu ) , & \text{(base-stock)} \\ \sum_{j = 0}^{q_{\min} - 1} F ( j ; \mu ) + \dfrac{q_{o}}{2} , & \text{(reorder-point: safety + cycle stock)} \end{cases} \end{aligned}
 
 $$
 
@@ -2078,8 +2080,6 @@ $$
 
 $$
 
-The reorder-point cases are the cycle forms of Eq. 19 and Eq. 21; Model 3 evaluates them as the averages of Eq. 17 and Eq. 18, which at $q_o = 1$ are the base-stock cases.
-
 The implementations for Poisson demand average the functions of Model 1’s implementation over the levels:
 
 Model 3 implementation: Poisson demand
@@ -2087,18 +2087,20 @@ Model 3 implementation: Poisson demand
 ```julia
 # Model: reorder point with lost sales, Poisson demand, constant lead time
 # Fraction lost and average on hand, averaged over the q_o levels
-pi0rp(qo, qmin, μ) = sum(pi0(qmin + j, μ) for j in 1:qo)/qo
-qbarrp(qo, qmin, μ) = sum(qbar(qmin + j, μ) for j in 1:qo)/qo
-ro(qo, qmin) = (1 - pi0rp(qo, qmin, μ))*ra/qo
-TPrp(qo, qmin; co = co) = (p - c)*(1 - pi0rp(qo, qmin, μ))*ra -
-    c*h*qbarrp(qo, qmin, μ) - co*ro(qo, qmin)
+pi0rp(qo, qmin, μ) = sum(pi0(qmin + ℓ, μ) for ℓ in 1:qo)/qo
+qbarrp(qo, qmin, μ) = sum(qbar(qmin + ℓ, μ) for ℓ in 1:qo)/qo
+ro(qo, qmin; ra = ra, μ = μ) = (1 - pi0rp(qo, qmin, μ))*ra/qo
+TPrp(qo, qmin; co = co, h = h, ra = ra, μ = μ) =
+    (p - c)*(1 - pi0rp(qo, qmin, μ))*ra -
+    c*h*qbarrp(qo, qmin, μ) - co*ro(qo, qmin; ra, μ)
 maxTPrp(qos, qmins) =
     maximum((TPrp(qo, qmin), qo, qmin) for qo in qos, qmin in qmins)
 
 ```
 
-- 1 Base stock’s measure at each level $q_{\min} + j$ the position passes through, averaged over the $q_o$ levels, Eq. 17; Eq. 18 likewise.
-- 2 Every pair of an order quantity and an order point is tried in turn, and the one with the largest total profit is kept.
+- 1 Base stock’s measure at each level $q_{\min} + \ell$ the position passes through, averaged over the $q_o$ levels, Eq. 17; Eq. 18 likewise.
+- 2 The fixed cost per order is a keyword argument, as are the carrying rate, arrival rate and mean demand during a lead time, as in TP, each the example’s unless another is given.
+- 3 Every pair of an order quantity and an order point is tried in turn, and the one with the largest total profit is kept.
 
 ```text
 maxTPrp (generic function with 1 method)
@@ -2109,13 +2111,13 @@ Model 4 implementation: Poisson demand
 ```julia
 # Model: reorder point with backorders, Poisson demand, constant lead time
 # Total profit with the delay discount on the fraction backordered
-TPrpbo(qo, qmin; co = co) =
+TPrpbo(qo, qmin; co = co, h = h, ra = ra, μ = μ) =
     (p - c)*(1 - pi0rp(qo, qmin, μ)*g*te)*ra -
     c*h*qbarrp(qo, qmin, μ) - co*ra/qo
 
 ```
 
-- 1 pi0rp and qbarrp are those of Model 3’s implementation for Poisson demand, exact here, since every stockout is backordered. Every demand is sold in the end, so orders are placed at $r_a / q_o$ a period.
+- 1 pi0rp and qbarrp are those of Model 3’s implementation for Poisson demand, exact here, since every stockout is backordered. Every demand is sold in the end, so orders are placed at $r_a / q_o$ a period. The keyword arguments are those of TPrp.
 
 ```text
 TPrpbo (generic function with 1 method)
@@ -2291,7 +2293,7 @@ fig
 
 Figure 13: Total profit per period against the order quantity, one line for each order point, with the best policy of Code block 37 in maroon.
 
-With lost sales, $q_o^{*} =$ 6 units and $q_{\min}^{*} =$ 1 units, at a total profit of \$12.02 per period; with backorders, 7 and 0 units, at \$12.36
+With lost sales, $q_o^{*} =$ 6 units and $q_{\min}^{*} =$ 1, at a total profit of \$12.02 per period; with backorders, 7 and 0 units, at \$12.36
 
 Example 7(c): Base stock as a landmark
 
@@ -2596,7 +2598,7 @@ About 64% less inventory (0.64299) and 12.2% more profit (0.12225) with one cent
 
 Example 8(d): Comparison in code
 
-Compute the comparison of Ex. 8(a) to 7(c), and compare it with the values by hand.
+Compute the comparison of Ex. 8(a) to 8(c), and compare it with the values by hand.
 
 Code block 44 sets the two side by side, the nine regional warehouses at Ex. 3’s best level of Code block 15, each warehouse’s level and fraction lost, and the nine’s inventory and profit together:
 
@@ -2803,7 +2805,7 @@ The problem is that when the next level up in the supply chain is a completely s
 
 Instead of trying to come up with some type of analytical model, one way to illustrate the bullwhip effect is to play a game that has been around for a long time, called the beer game. Before it was played on a computer, it was played on the floor, with boards and cards. Above the customers, the players are the retailer, the wholesaler and, as players three and four, the distributor and the factory. The classic beer game is set up with essentially zero information sharing: all the wholesaler sees is the orders from the retailer, and the retailer is the only part of the supply chain that actually sees the customers’ demand.
 
-Beer flows downstream and orders flow upstream. Each week a player receives an incoming shipment from upstream, beer ordered two weeks before, and with actual game boards and moving pieces, managing all of this by hand, things got messed up. Each player ships beer to fill the orders it has, and a player without enough inventory creates a backlog that must be filled later, in effect a backorder: everything is backordered. The critical decision is how much to order from the supplier. The game is rigged a little. In the first couple of periods demand is fairly constant, and then there is a big spike, two or three times as much demand for one order period. That one spike at the customer level propagates up the supply chain. The next level up sees the single increase and, depending on how it was managing its inventory, may not have enough, so the spike forces it into a backorder. Out of stock, the player at that level bumps up how much it orders, not realizing that it was a one-time spike, and there is always a two-week delay going up the supply chain. When the game is done, the actual demand can be plotted. In a game played for an entire year with weekly ordering, the customer demand was perfectly flat except in the third week, when one little blip was three times higher than normal. In the inventory profiles all the way upstream, that one blip leaves some players, months into the year, holding six months’ worth of inventory, which is where the bullwhip aspect comes from: crazy big increases.
+Beer flows downstream and orders flow upstream. Each week a player receives an incoming shipment from upstream, beer ordered four weeks before, and with actual game boards and moving pieces, managing all of this by hand, things got messed up. Each player ships beer to fill the orders it has, and a player without enough inventory creates a backlog that must be filled later, in effect a backorder: everything is backordered. The critical decision is how much to order from the supplier. The game is rigged a little. In the first couple of periods demand is fairly constant, and then there is a big spike, two or three times as much demand for one order period. That one spike at the customer level propagates up the supply chain. The next level up sees the single increase and, depending on how it was managing its inventory, may not have enough, so the spike forces it into a backorder. Out of stock, the player at that level bumps up how much it orders, not realizing that it was a one-time spike, and there is always a two-week delay going up the supply chain. When the game is done, the actual demand can be plotted. In a game played for an entire year with weekly ordering, the customer demand was perfectly flat except in the third week, when one little blip was three times higher than normal. In the inventory profiles all the way upstream, that one blip leaves some players, months into the year, holding six months’ worth of inventory, which is where the bullwhip aspect comes from: crazy big increases.
 
 Another version of the game records its metrics. In it, the actual customer demand is four units a week until, from the fourth to the fifth week, it goes up to eight units, and it stays at eight units the rest of the year. The retailer does not know what the future holds, so every week it increases the amount it orders, until by week seven it realizes that demand is not actually increasing but steady again, and levels off; by the end of the year it is almost back to matching customer demand, but it takes 16 weeks to get back to where it was. At the factory, the little change from week 4 to week 5 translated, about three months later, into a super high inventory level. This has been recorded everywhere, and even today, with information sharing, it is still an issue. The game is evaluated by its costs, calculated weekly. A player is charged \$0.50 for each unit that remains in its inventory at the end of the week and \$1.00 for each unit backlogged at the end of the week.5
 
@@ -2845,7 +2847,7 @@ Table 4: The record each role keeps, one row a week
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
-The game is evaluated by the total cost of the whole chain, the four roles’ weekly costs added up over the weeks played, not by any one role’s cost. After the last week, the orders each role placed are set beside the orders it received, as in Fig. 20: a role whose orders placed vary more than the orders it received, the larger SCV of Sec. 4, has amplified the variability passed to it, the bullwhip effect.
+The game is evaluated by the total cost of the whole chain, the four roles’ weekly costs added up over the weeks played, not by any one role’s cost. After the last week, the orders each role placed are set beside the orders it received, as in Fig. 20: a role whose orders placed vary more than the orders it received, the larger variance of Ex. 9, has amplified the variability passed to it, the bullwhip effect.
 
 Example 10: Beer game under two policies
 
@@ -3323,7 +3325,7 @@ Sam Walton with John Huey, Sam Walton: Made in America (Doubleday, 1992), excerp
 
 -
 
-The delay discount is a form of the backorder cost of the base stock model in the literature, which charges a backorder for the time it waits, the cost to carry one unit of backorder for a year, beside the cost to carry one unit of inventory for a year. W. H. Hopp and M. L. Spearman, Factory Physics, 3rd ed. (Long Grove, IL: Waveland Press, 2008), sec. 2.4.2, 71–78; P. H. Zipkin, Foundations of Inventory Management (New York: McGraw-Hill, 2000), chap. 6; “Base stock model,” Wikipedia, accessed November 13, 2026, https://en.wikipedia.org/wiki/Base_stock_model.
+The delay discount is a form of the backorder cost of the base stock model in the literature, which charges a backorder for the time it waits, the cost to carry one unit of backorder for a year, beside the cost to carry one unit of inventory for a year. W. J. Hopp and M. L. Spearman, Factory Physics, 3rd ed. (Long Grove, IL: Waveland Press, 2011), sec. 2.4.2, 71–78; P. H. Zipkin, Foundations of Inventory Management (New York: McGraw-Hill, 2000), chap. 6; “Base stock model,” Wikipedia, accessed November 13, 2026, https://en.wikipedia.org/wiki/Base_stock_model.
 
 -
 
