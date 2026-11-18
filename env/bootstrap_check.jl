@@ -15,7 +15,8 @@
 # is edited:
 #
 #   1. It INSTALLS NOTHING and CHANGES NOTHING. It is safe to run at any time,
-#      as often as wanted. Nothing here writes outside stdout.
+#      as often as wanted. Its only write is bootstrap-output.txt, the report
+#      it is asked to leave behind.
 #   2. It INVOKES each tool rather than looking for that tool's files. A file
 #      on disk does not prove a working command; running it does.
 #   3. It reports UNKNOWN rather than guessing. A check that cannot determine
@@ -198,17 +199,45 @@ end
 function check_workspace_pin()
     t = "Workspace Julia pin"
     settings = joinpath(ROOT, ".vscode", "settings.json")
+    # A shell copy out of materials/ is refused in some permission modes and
+    # allowed in others (2026-08-18: plain `cp` refused and `cp -n` allowed on
+    # the same file in the same session), so the remedy names the fallback
+    # rather than assuming either. Reading and writing always works here:
+    # Bash(cat *) and Write(/.vscode/settings.json) are both allow-listed.
+    remedy = "copy materials/env/vscode-settings.json over it, or read that " *
+             "file and write this one if the copy is refused."
     isfile(settings) || return fail(t, "no $settings",
         "This file is what makes VS Code use Julia $PIN for the course " *
-        "without changing your global default. Copy it from " *
-        "materials/env/vscode-settings.json.")
+        "without changing your global default. " * uppercasefirst(remedy))
     text = read(settings, String)
-    occursin("julia.executablePath", text) || return fail(t,
+    # The settings themselves, not the words: the shipped file explains every
+    # key in a comment, so a substring test passes on a file that merely
+    # mentions one. Match each key's own value, and read the pin from there
+    # rather than from anywhere in the file.
+    exe = match(r"\"julia\.executablePath\"\s*:\s*\"([^\"]*)\"", text)
+    exe === nothing && return fail(t,
         "$settings does not set julia.executablePath",
-        "Copy materials/env/vscode-settings.json over it.")
-    occursin(string(PIN), text) || return fail(t,
-        "$settings sets julia.executablePath, but does not name $PIN",
-        "The course pin is $PIN. Copy materials/env/vscode-settings.json over it.")
+        uppercasefirst(remedy))
+    # JSON doubles the backslashes in a Windows path; the messages below are
+    # read by a student and one names a command to run, so show it unescaped.
+    juliapath = replace(exe.captures[1], "\\\\" => "\\")
+    if !occursin(string(PIN), juliapath)
+        # A channel is ours to judge; an absolute path (SETUP step 3 case C)
+        # may be the right Julia under a name that does not carry the version,
+        # so that one is reported as undetermined rather than wrong.
+        startswith(juliapath, "+") && return fail(t,
+            "$settings pins julia.executablePath to $juliapath, not +$PIN",
+            "The course pin is $PIN. " * uppercasefirst(remedy))
+        return unknown(t,
+            "$settings points julia.executablePath at $juliapath, which does not name $PIN",
+            "That is fine if the path really is $PIN -- check it with " *
+            "`\"$juliapath\" --version`. Otherwise " * remedy *
+            " That gives the +$PIN channel.")
+    end
+    occursin(r"\"julia\.useCodeLens\"\s*:\s*false", text) || return fail(t,
+        "$settings does not set julia.useCodeLens to false",
+        "Without it, the Run button above a cell runs whichever cell the " *
+        "cursor is in. Add \"julia.useCodeLens\": false to it, or " * remedy)
     return ok(t, "VS Code is pinned to Julia $PIN for this folder")
 end
 

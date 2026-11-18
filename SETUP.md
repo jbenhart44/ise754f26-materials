@@ -53,8 +53,9 @@ access."*<sup>[1]</sup> Sign up or upgrade at <https://claude.com/pricing>.
 You will not know for certain until you sign in. If the plan does not include Claude Code, it says so
 at that point rather than failing obscurely, so do step 1 early enough to fix it before class.
 
-**2. About 15 GB of free disk space.** Most of it is Julia's package cache, which is larger than it
-sounds because it stores precompiled code and native graphics libraries.
+**2. About 15 GB of free disk space.** Most of it is the tools themselves. Julia's package cache is
+the smallest part, around 1.5 GB, though larger than it sounds because it stores precompiled code
+and native graphics libraries.
 
 That is all to do in advance. **You do not need to install Git, Julia, or VS Code yourself.**
 
@@ -68,8 +69,9 @@ That is all to do in advance. **You do not need to install Git, Julia, or VS Cod
 claude --version
 ```
 
-If that prints a version such as `2.1.224 (Claude Code)`, you are done with this step — **go to
-step 2.**
+If that prints a version number followed by `(Claude Code)`, you are done with this step — **go to
+step 2.** The number itself does not matter and will not match any example here, since Claude Code
+updates often.
 
 > **Having the Claude desktop app is not the same thing.** The desktop app and the command line
 > tool are separate installs.<sup>[1]</sup> They share one login, so if you have the app you are
@@ -130,6 +132,19 @@ pinned Julia. It is
 [readable here](https://github.com/mgkay/ise754f26-materials/blob/main/env/claude-settings.json),
 and it applies only inside the `ISE754` folder.
 
+**It also carries four refusals.** Claude Code will not write into `materials/` or `handouts/`,
+because both are folders you receive: an edit there is lost the next time they update, and it makes
+that update fail. It can still *read* everything in them, which is all it needs. To try something
+out in a lecture's script, ask for it and the script is copied into `work/lectures/` first, where
+your changes are yours and get submitted with everything else.
+
+**The first time you run `claude` in this folder it asks whether you trust it. Say yes.** Until
+you do, Claude Code reads the file you just downloaded but does not apply it, so the setup asks
+about every command and the allowlist does nothing. The four refusals above hold either way, so
+nothing is at risk while you decide. Trusting a folder you made yourself, holding one file you
+were given a link to and could read, is the safe case. Reading what is in a folder before
+trusting it is the habit worth keeping.
+
 **Expect several prompts anyway.** The list does not cover everything, deliberately, and **anything
 it does not cover stops and asks you.** When one appears, that is the design working. Read it rather
 than reflexively approving, because that habit is the one this course is actually about.
@@ -186,7 +201,9 @@ numbered list of what needs attention. It invokes each tool rather than looking 
 so when it cannot determine something instead of guessing, and installs nothing, so it is safe to
 run as often as you like.
 
-It then writes **`ISE754\bootstrap-report.txt`**, which has two parts:
+The check writes its own output to **`ISE754\bootstrap-output.txt`**. Claude Code then assembles
+**`ISE754\bootstrap-report.txt`** from that file and its own account of the run, so the report has two
+parts:
 
 | Section | What it is |
 |---|---|
@@ -196,9 +213,19 @@ It then writes **`ISE754\bootstrap-report.txt`**, which has two parts:
 Those are separate on purpose. The second is what your machine reported; the first is Claude Code's
 description of what it did. Telling the two apart is the habit this whole course is built on.
 
-**Open that file and paste its entire contents into Moodle before class on Thursday August 20**,
-including a `NOT READY` one. An honest report of what broke is exactly what that meeting needs.
-Copying from the file is far easier than selecting text out of the terminal.
+**Two things go into Moodle before class on Thursday August 20:**
+
+1. **The report.** Open `bootstrap-report.txt` and paste its entire contents, including a
+   `NOT READY` one. An honest report of what broke is exactly what that meeting needs. Copying from
+   the file is far easier than selecting text out of the terminal.
+2. **A short answer, in your own words**, to: *what failed, what you did about it, and how you knew
+   it was fixed.* Two or three sentences. **If nothing failed, write "Nothing failed."** That is a
+   complete answer and counts for as much as a long one.
+
+The second one is typed into Moodle rather than into the file on purpose. Everything in
+`bootstrap-report.txt` was produced for you; that answer is yours. Reading an error, acting on it,
+and confirming the result is the method this whole course runs on, and the first time it happens is
+worth writing down.
 
 To run the check again at any point, paste this into Claude Code:
 
@@ -292,6 +319,13 @@ Expected on at least some machines. The loop is short:
 
 3. **Re-run the check.**
 
+> ⚠ **One thing not to let it do, whatever the failure: change a package version.** If the failure is
+> a package that will not load, the fix is `Pkg.instantiate()`, which installs exactly the versions
+> `Manifest.toml` records. **Never `Pkg.update()`, `Pkg.add()`, or `Pkg.resolve()`** — each of those
+> moves you off the pinned versions, and your results then stop matching the lectures. Say so if
+> Claude Code proposes one: a fresh session fixing a package error has no way to know the versions
+> are pinned unless told.
+
 That loop — read the error, act on it, confirm the result — is the discipline the whole course
 applies to computational work. Doing it here first is deliberate.
 
@@ -341,16 +375,20 @@ missing: `code --install-extension julialang.language-julia` and
 `code --install-extension anthropic.claude-code`.<sup>[7]</sup>
 
 **The folder pin.** Copy `materials/env/vscode-settings.json` to `ISE754/.vscode/settings.json`.
+Open `ISE754` as the only folder in the VS Code window, with *File ▸ Open Folder*: part of that
+file is read only when it is the window's single root, so adding `ISE754` to a workspace that
+already holds other folders quietly drops it.
 
 **The materials.** From inside `ISE754`:
 `git clone https://github.com/mgkay/ise754f26-materials materials`. No GitHub account needed. If the
-folder already exists, `git pull` inside it instead. Two folders end up side by side, neither inside
-the other:
+folder already exists, `git pull` inside it instead. Three folders end up side by side, none inside
+another:
 
 ```
 ISE754/
 ├── materials/     this repository, read only
-└── work/          your own repository, added in the week of August 25
+├── handouts/      homework, projects and study guides, read only, filled later
+└── work/          your own repository, added before the first submission
 ```
 
 Side by side rather than nested because where you are standing when you run something decides
@@ -404,96 +442,3 @@ Taken from these pages on **2026-08-08**.
     bar labels, and the caution that auto mode does not guarantee safety.
 14. [Auto mode default in Claude Code](https://claude.com/blog/auto-mode-default-in-claude-code) —
     the 97% approval figure, the 13.6% versus 89% study result, and the one-time switch prompt.
-
----
-
-## Notes for review — delete before this reaches students
-
-**Restructured 2026-08-08 to stop assuming a bare machine.** The previous version conflated
-"install Claude Code" and "paste the setup prompt" into one step, so anyone who already had Claude
-Code skipped to the next step and never saw the prompt. It also installed Git, VS Code and juliaup
-unconditionally. Both are fixed: step 1 is skippable on a `claude --version` check, and the
-procedure moved out of an inline pasted prompt into
-[`BOOTSTRAP.md`](BOOTSTRAP.md), which detects before installing.
-
-**Why a fetched file rather than a pasted prompt.** The paste is now one line that never changes,
-the procedure can be arbitrarily detailed without making this page unreadable, and a case
-discovered in week one is fixed by editing one file in the repository rather than by twelve
-students re-copying anything. It matches the pattern already used for course instructions.
-
-**The existing-Julia problem is solved by a folder-scoped pin, not by argument.** `.vscode/settings.json`
-in the `ISE754` folder sets `julia.executablePath` to `+1.12.6`. Verified: the extension documents
-that the setting accepts a juliaup channel in exactly that form, and VS Code documents
-`machine-overridable` as workspace-overridable. Because the value is a channel name and not a path,
-the same file is correct on every machine and is version-controlled at
-`env/vscode-settings.json`. `BOOTSTRAP.md` step 3 case C carries the absolute-path fallback for a
-directly-installed Julia that shadows juliaup's shim on the PATH — the case that actually occurred
-on the instructor's ThinkPad.
-
-**Verified on Windows 2026-08-07, on a stripped ThinkPad:** with Git uninstalled, `claude` started,
-executed a command, and **used PowerShell as its shell tool**, exactly as the CLI documentation
-describes. That is why Git is not a student prerequisite.
-
-**`bootstrap_check.jl` was written 2026-08-08** and run against the instructor's desktop. It uses
-only the Julia standard library, so it runs before the course environment is instantiated. Two real
-defects surfaced on that first run and are fixed: it reported a mid-update VS Code as "the `code`
-command was not found", which is the wrong diagnosis and would have sent a student to reinstall
-something they already had; and it crashed on a `SubString`/`String` signature mismatch. It now
-distinguishes *absent* from *present but failing* and passes the tool's own message through.
-
-**Still open:**
-
-1. ~~Does `winget … -s msstore` prompt for Microsoft Store terms?~~ **Resolved 2026-08-08.**
-   `winget search Julia` on the ThinkPad returned **`Julialang.Juliaup` 1.21.0.0 from the `winget`
-   source**, so the Microsoft Store is not needed and the terms prompt cannot arise. Both files now
-   use `winget install --id Julialang.Juliaup -e --source winget`, with the Store package kept only
-   as a fallback. The same search exposed **`Julialang.Julia`** on the winget source — a direct
-   install with no version management, and the likely origin of the three competing Julia entries
-   found on that machine. Both files now warn against it by name.
-2. ~~Wall-clock time, cold, start to `READY`.~~ **Resolved 2026-08-08: 26 minutes**, cold, on a
-   stripped Windows 11 ThinkPad. Comfortably under the 75-minute threshold. **But that is one
-   machine on a home connection.** Twelve students pulling roughly 350 packages simultaneously over
-   classroom wifi is a different measurement, and that contention is now the largest remaining
-   schedule risk for class one. It degrades gracefully, since the submission is due before class 2
-   rather than class 1, but the in-room plan should not budget 26 minutes per student.
-3. ~~Does the fetched-BOOTSTRAP path complete end to end?~~ **Resolved 2026-08-08: yes, `READY`, all
-   eleven checks.** It installed Git 2.55.0.windows.3, juliaup 1.21.0 **from the winget source**,
-   Julia 1.12.6 set as default, VS Code 1.130.0, both extensions, the materials clone, and 351
-   precompiled dependencies. All eleven passing also confirms the folder-scoped
-   `.vscode/settings.json` pin was written correctly, which had only ever been tested by hand.
-   **The approval count is still unrecorded.**
-
-   **The run also found three real defects, all now fixed**, which is the return on doing it:
-
-   - **Step 5 needed a file that step 6 had not cloned yet.** The pin copies
-     `materials/env/vscode-settings.json`, but the materials were cloned one step later, so every
-     single student would have hit it. The agent worked around it by reordering; the two steps are
-     now swapped, and step 5 says why it comes first.
-   - **A stale PATH produced a false `NOT READY`.** The first check run failed checks 5 to 7
-     because the shell predated the VS Code install. The instructions warned about this for Git
-     but not for VS Code. Both step 4 and step 8 now warn explicitly, and step 8 tells the agent to
-     rule out a stale PATH before treating a failure as real.
-   - **Fetching `BOOTSTRAP.md` returned a summary rather than the file**, including invented
-     constraints that appear nowhere in it. A summarized instruction file is worse than none. The
-     pasted line in step 3 now says *download it, then read it*, which forces a verbatim read and
-     leaves the student a copy.
-4. **macOS has not been exercised at all.** Every macOS command here is from documentation, not
-   from a run, and no Mac is available. Two specific things to have a Mac student or the TA check:
-   - **Does `Pkg.instantiate()` succeed on macOS against this Manifest?** `Manifest.toml` was
-     resolved on Windows and contains a Windows-only JLL (`dlfcn_win32_jll`, pulled in by
-     `SQLite_jll` via LightOSM). Julia manifests are designed to be cross-platform and this is
-     expected to be harmless, but it has never been instantiated on a Mac. If it instead demands a
-     re-resolve, the pin is at risk and the fix is a decision, not an edit.
-   - **Does `bootstrap_check.jl` run clean on macOS?** Its only platform-specific code is the
-     `cmd /c` wrapper it uses on Windows and the `code`-command advice it gives on macOS.
-5. **The already-installed branches are still untested**, and they are the ones most students will
-   actually take. The ThinkPad run was a bare machine, so step 3 case A and case C, the extension
-   skip, and `git pull` in place of a clone have never executed. **Re-running the bootstrap on that
-   same laptop now exercises all of them**, and with the depot warm it is a short test.
-
-**Two strings not verified from documentation:**
-
-- `anthropic.claude-code` — from the output of a working installation, not a documentation page.
-- **Shift+Enter** for running the current line in the Julia REPL, used in earlier course material, is
-  deliberately **not** stated: the Julia VS Code docs describe `Julia: Execute Code in REPL` without
-  giving a binding. Confirm from a real terminal and add it back if correct.
