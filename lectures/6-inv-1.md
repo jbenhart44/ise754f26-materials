@@ -1234,24 +1234,36 @@ where
 - $m$ = number of independent variables
 - $\hat{q}_i$ = quantity set for demand $i$.
 
-Its implementation is three definitions, one for each piece of the formulation: the total cost of Eq. 19 when the quantity differs from one demand to the next, the production rule of Eq. 18, and mincost, which finds the intercept and coefficients that minimize that total cost. Each independent variable is a vector with one value for each demand, and any number of them can follow the demand, so mincost(d, o) fits the rule on the orders alone and mincost(d, o, v) on the orders and the visitors together:
+Its implementation is three definitions, one for each piece of the formulation: the total cost of Eq. 19 when the quantity differs from one demand to the next, the production rule of Eq. 18, and mincost, which finds the intercept and coefficients that minimize that total cost. Each demand’s cost has its corner where the rule meets that demand exactly, so the total cost is least at a rule that meets $m + 1$ of the demands exactly, and mincost tries every such rule and keeps the cheapest. Each independent variable is a vector with one value for each demand, and any number of them can follow the demand, so mincost(d, o) fits the rule on the orders alone and mincost(d, o, v) on the orders and the visitors together:
 
 Model 3 implementation: One-time safety stock by regression
 
 ```julia
 # Model: one-time safety stock by regression
 # Total cost, the production rule, and the best rule
+using Combinatorics, LinearAlgebra
 fC(q::AbstractVector, d) = sum(fc.(q, d))
 fq̂(a, x...) = a[1] .+ sum(a[j + 1]*x[j] for j in 1:length(x))
-mincost(d, x...) = optimize(a -> fC(fq̂(a, x...), d),
-                            [0; ones(length(x))]).minimizer
+function mincost(d, x...)
+    X = [ones(length(d)) hcat(x...)]
+    Cᵒ, aᵒ = Inf, zeros(size(X, 2))
+    for s in combinations(1:length(d), size(X, 2))
+        rank(X[s, :]) < size(X, 2) && continue
+        a = X[s, :] \ d[s]            # the rule meeting demands s exactly
+        C = fC(fq̂(a, x...), d)
+        if C < Cᵒ
+            Cᵒ, aᵒ = C, a
+        end
+    end
+    return aᵒ
+end
 
 ```
 
 - 1 q::AbstractVector makes this a second method of fC, which Julia uses only when q is a vector, one quantity for each demand; when q is a single number it still uses the method of Model 2. The dot in fc.(q, d) applies fc to each demand in turn, with its own quantity, and sum adds their costs.
 - 2 x... in a definition gathers every argument after a, however many there are, into one tuple named x, so x[j] is independent variable $j$ and length(x) is $m$: fq̂(a, o) has $m = 1$ and fq̂(a, o, v) has $m = 2$. Each x[j] is a vector over the days, so the sum is too, and the dot in .+ adds the intercept to each of its elements, giving one size for each day; given single numbers, as in fq̂(a, 120, 45), the rule gives one size.
-- 3 x... in a call does the reverse of x... in a definition: it spreads the tuple back out into separate arguments, so fq̂(a, x...) is fq̂(a, o) when mincost was called as mincost(d, o). optimize minimizes, so the total cost is handed to it as it is, where the total profit of Code block 17 had to be negated.
-- 4 Given a starting vector rather than an interval, as Code block 17 gave it, optimize searches over all the elements of a together. [0; ones(length(x))] starts the intercept at 0 and each of the $m$ coefficients at 1, which for the orders alone is the rule of baking just the orders, and .minimizer is the a at which the search ends.
+- 3 x... in a call does the reverse of x... in a definition: it spreads the tuple back out into separate arguments, so hcat(x...) is hcat(o) and fq̂(a, x...) is fq̂(a, o) when mincost was called as mincost(d, o). X has a row for each demand, a 1 for the intercept followed by that demand’s value of each independent variable, and $m + 1$ columns.
+- 4 combinations, from Combinatorics, gives every set s of $m + 1$ of the demands. For each, X[s, :] \ d[s] solves for the rule that meets those demands exactly, and rank, from LinearAlgebra, skips a set whose rows do not determine one rule. The cheapest rule found, aᵒ, is returned.
 
 ```text
 mincost (generic function with 2 methods)
@@ -1348,10 +1360,10 @@ aΠᵒ = mincost(d, o)
 ```
 
 ```text
-aΠᵒ = [77.21818171600432, 1.5727272746809993]
-fΠ(fq̂(aΠᵒ, o), d) = 9853.636363517973
-fΠ(fq̂(aΠᵒ, o), d) / Πᵁᴮ = 0.8689273689169289
-fΠ(fq̂(aΠᵒ, o), d) / Πᴮᴸ = 1.1569374619605464
+aΠᵒ = [77.21818181818182, 1.5727272727272728]
+fΠ(fq̂(aΠᵒ, o), d) = 9853.636363636364
+fΠ(fq̂(aΠᵒ, o), d) / Πᵁᴮ = 0.868927368927369
+fΠ(fq̂(aΠᵒ, o), d) / Πᴮᴸ = 1.1569374619744468
 ```
 
 Regression as it is usually done fits the rule to demand rather than to profit, by least squares, the L2 loss of Eq. 17, or by least absolute deviation, the L1 loss, and each rule is then judged by its total profit:
@@ -1402,7 +1414,7 @@ fq̂(aΠᵒ, 120)
 ```
 
 ```text
-265.94545467772423
+265.94545454545454
 ```
 
 $\hat{q}_i =$ 77.22 $+$ 1.57 $o_i$, at a total profit of \$9,853.64, against \$9,326.54 by least squares and \$9,602.26 by least absolute deviation; 266 loaves on day 14
@@ -1460,8 +1472,8 @@ aΠᴹᵒ = mincost(d, o, v)
 ```
 
 ```text
-aΠᴹᵒ = [0.015104509015262729, 1.6444684204385456, 1.0247033027779333]
-fΠ(fq̂(aΠᴹᵒ, o, v), d) = 9902.722869055702
+aΠᴹᵒ = [-340.5454545454545, 1.103896103896104, 7.7142857142857135]
+fΠ(fq̂(aΠᴹᵒ, o, v), d) = 9950.766233766233
 ```
 
 For day 14, with 120 orders and 45 visitors:
@@ -1472,10 +1484,10 @@ fq̂(aΠᴹᵒ, 120, 45)
 ```
 
 ```text
-243.46296358664773
+139.06493506493507
 ```
 
-Total profit \$9,902.72; 243 loaves on day 14
+Total profit \$9,950.77; 139 loaves on day 14
 
 Table 2 sets the total profit of every procedure in Ex. 6 side by side:
 
@@ -1512,7 +1524,7 @@ prt(DataFrame(procedure = procs, data = uses, fit = fits,
                 Orders, least squares            orders   squared error   9,326.54   0.82
      Orders, least absolute deviation            orders  absolute error   9,602.26   0.85
                Orders, maximum profit            orders          profit   9,853.64   0.87
-  Orders and visitors, maximum profit  orders, visitors          profit   9,902.72   0.87
+  Orders and visitors, maximum profit  orders, visitors          profit   9,950.77   0.88
                    Perfect prediction     actual demand               –  11,340.00   1.00
 ```
 
