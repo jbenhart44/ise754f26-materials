@@ -223,8 +223,7 @@ Model 1 formulation: Coupled products
 
 $$
 \begin{array}{rrclll}
-\mathrlap{\text{Minimize}} & & & & & \\[2pt]
-\mathrlap{\qquad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \sum_{k=1}^{g} c_{ik}^p\, x_{ijk} + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
+\mathrlap{\text{Minimize} \quad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \sum_{k=1}^{g} c_{ik}^p\, x_{ijk} + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
 \mathrlap{\text{subject to}} & & & & & \\[8pt]
 & -x_{ijk} + x_{(i+1)jk} - y_{ijk} + y_{i(j+1)k} & = & 0, & \hphantom{k}\mathllap{i} = 1, \dots, m-1 & (a) \\[-2pt]
 & & & & \hphantom{k}\mathllap{j} = 1, \dots, t & \\[-2pt]
@@ -303,8 +302,7 @@ Model 2 formulation: Coupled products with setups
 
 $$
 \begin{array}{rrclll}
-\mathrlap{\text{Minimize}} & & & & & \\[2pt]
-\mathrlap{\qquad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \Bigl( \sum_{k=1}^{g} c_{ik}^p\, x_{ijk} + c_i^s\, z_{ij} \Bigr) + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
+\mathrlap{\text{Minimize} \quad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \Bigl( \sum_{k=1}^{g} c_{ik}^p\, x_{ijk} + c_i^s\, z_{ij} \Bigr) + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
 \mathrlap{\text{subject to}} & & & & & \\[8pt]
 & -x_{ijk} + x_{(i+1)jk} - y_{ijk} + y_{i(j+1)k} & = & 0, & \hphantom{k}\mathllap{i} = 1, \dots, m-1 & (a) \\[-2pt]
 & & & & \hphantom{k}\mathllap{j} = 1, \dots, t & \\[-2pt]
@@ -695,8 +693,7 @@ Model 3 formulation: Exclusive shared resources
 
 $$
 \begin{array}{rrclll}
-\mathrlap{\text{Minimize}} & & & & & \\[2pt]
-\mathrlap{\qquad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \sum_{k=1}^{g} c_{ik}^p\, x_{ijk} + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
+\mathrlap{\text{Minimize} \quad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \sum_{k=1}^{g} c_{ik}^p\, x_{ijk} + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
 \mathrlap{\text{subject to}} & & & & & \\[8pt]
 & -x_{ijk} + x_{(i+1)jk} - y_{ijk} + y_{i(j+1)k} & = & 0, & \hphantom{k}\mathllap{i} = 1, \dots, m-1 & (a) \\[-2pt]
 & & & & \hphantom{k}\mathllap{j} = 1, \dots, t & \\[-2pt]
@@ -1088,8 +1085,7 @@ Model 4 formulation: Switchover costs
 
 $$
 \begin{array}{rrclll}
-\mathrlap{\text{Minimize}} & & & & & \\[2pt]
-\mathrlap{\qquad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \sum_{k=1}^{g} \bigl( c_{ik}^p\, x_{ijk} + c_{ik}^w\, v_{ijk} \bigr) + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
+\mathrlap{\text{Minimize} \quad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \sum_{k=1}^{g} \bigl( c_{ik}^p\, x_{ijk} + c_{ik}^w\, v_{ijk} \bigr) + \sum_{i=1}^{m} \sum_{j=2}^{t+1} \sum_{k=1}^{g} c_{ik}^i\, y_{ijk}} & & & & & \\[16pt]
 \mathrlap{\text{subject to}} & & & & & \\[8pt]
 & -x_{ijk} + x_{(i+1)jk} - y_{ijk} + y_{i(j+1)k} & = & 0, & \hphantom{k}\mathllap{i} = 1, \dots, m-1 & (a) \\[-2pt]
 & & & & \hphantom{k}\mathllap{j} = 1, \dots, t & \\[-2pt]
@@ -1781,10 +1777,10 @@ secs = @elapsed r5 = prodinv_switch(cᵖ, cʷ, cⁱ, d, u, z⁰, LBʸ, UBʸ)
 
 ```text
 r5.TC = 149745.64188911687
-round(Int, secs) = 57
+round(Int, secs) = 58
 ```
 
-Here the solve takes about a minute, 57 seconds on this page’s render. Code block 30 finds the plan’s production, inventory and switchover costs as Code block 22 does for Ex. 3, and Code block 31 adds them and checks the total against the problem’s published solution:
+Here the solve takes about a minute, 58 seconds on this page’s render. Code block 30 finds the plan’s production, inventory and switchover costs as Code block 22 does for Ex. 3, and Code block 31 adds them and checks the total against the problem’s published solution:
 
 ```julia
 # Code block 30: the production, inventory and switchover costs

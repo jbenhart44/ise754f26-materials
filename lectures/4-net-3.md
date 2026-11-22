@@ -210,8 +210,7 @@ Model 1 formulation: Production-inventory planning
 
 $$
 \begin{array}{rrclll}
-\mathrlap{\text{Minimize}} & & & & & \\[2pt]
-\mathrlap{\qquad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} c_i^p\, x_{ij} + \sum_{i=1}^{m} \sum_{j=2}^{t+1} c_i^i\, y_{ij}} & & & & & \\[16pt]
+\mathrlap{\text{Minimize} \quad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} c_i^p\, x_{ij} + \sum_{i=1}^{m} \sum_{j=2}^{t+1} c_i^i\, y_{ij}} & & & & & \\[16pt]
 \mathrlap{\text{subject to}} & & & & & \\[8pt]
 & \textcolor{#d21f26}{\small\text{Flow balance}}\;\mathopen{} -x_{ij} + x_{(i+1)j} - y_{ij} + y_{i(j+1)} & = & 0, & \hphantom{j}\mathllap{i} = 1, \dots, m-1 & (a) \\[-2pt]
 & & & & \hphantom{j}\mathllap{j} = 1, \dots, t & \\[8pt]
@@ -1170,8 +1169,7 @@ Model 3 formulation: Production-inventory with setups
 
 $$
 \begin{array}{rrclll}
-\mathrlap{\text{Minimize}} & & & & & \\[2pt]
-\mathrlap{\qquad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \bigl( c_i^p\, x_{ij} + c_i^s\, z_{ij} \bigr) + \sum_{i=1}^{m} \sum_{j=2}^{t+1} c_i^i\, y_{ij}} & & & & & \\[16pt]
+\mathrlap{\text{Minimize} \quad \displaystyle \sum_{i=1}^{m} \sum_{j=1}^{t} \bigl( c_i^p\, x_{ij} + c_i^s\, z_{ij} \bigr) + \sum_{i=1}^{m} \sum_{j=2}^{t+1} c_i^i\, y_{ij}} & & & & & \\[16pt]
 \mathrlap{\text{subject to}} & & & & & \\[8pt]
 & -x_{ij} + x_{(i+1)j} - y_{ij} + y_{i(j+1)} & = & 0, & \hphantom{k}\mathllap{i} = 1, \dots, m-1 & (a) \\[-2pt]
 & & & & \hphantom{k}\mathllap{j} = 1, \dots, t & \\[8pt]
