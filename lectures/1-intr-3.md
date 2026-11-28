@@ -638,7 +638,7 @@ The most-variable-last ordering carries about a third less total cycle time. The
 
 -
 
-The self-equalizing-headway method is due to John J. Bartholdi III and Donald D. Eisenstein, “A self-coördinating bus route to resist bus bunching,” Transportation Research Part B 46(4):481–491, 2012, implemented at Georgia Tech as the Tech Trolley real-time system (http://www.nextbuzz.gatech.edu/).
+The self-equalizing-headway method is due to John J. Bartholdi III and Donald D. Eisenstein, “A self-coördinating bus route to resist bus bunching,” Transportation Research Part B 46(4):481–491, 2012, implemented at Georgia Tech in 2013 as NextBuzz, on the campus trolley route (https://www.nextbuzz.gatech.edu/, accessed November 2026).
 
 -
 
@@ -650,7 +650,7 @@ Suri, R., Sanders, J.L., and Kamath, M., 1993, “Performance evaluation of prod
 
 -
 
-Cachon, G., and Terwiesch, C., 2006, Matching Supply with Demand: An Introduction to Operations Management, McGraw-Hill. The gap between offered demand and realized flow appears there as flow rate equal to the minimum of the demand rate and the process capacity, with a process accordingly termed demand-constrained or capacity-constrained.
+Cachon, G., and Terwiesch, C., 2006, Matching Supply with Demand: An Introduction to Operations Management, McGraw-Hill. The gap between offered demand and realized flow appears there as flow rate equal to the minimum of the available input, the demand and the process capacity (p. 39), with a process accordingly termed demand-constrained or supply-constrained, the latter either input-constrained or capacity-constrained.
 
 -
 
