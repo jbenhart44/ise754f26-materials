@@ -28,7 +28,7 @@ Getting through this course was once like building an airplane, with the whole c
 
 Why We Created Julia
 
-We are greedy: we want more. We want a language that is open source, with a liberal license. We want the speed of C with the dynamism of Ruby. We want a language that’s homoiconic, with true macros like Lisp, but with obvious, familiar mathematical notation like Matlab. We want something as usable for general programming as Python, as easy for statistics as R, as natural for string processing as Perl, as powerful for linear algebra as Matlab, as good at gluing programs together as the shell. Something that is dirt simple to learn, yet keeps the most serious hackers happy. We want it interactive and we want it compiled.
+We are greedy: we want more. We want a language that’s open source, with a liberal license. We want the speed of C with the dynamism of Ruby. We want a language that’s homoiconic, with true macros like Lisp, but with obvious, familiar mathematical notation like Matlab. We want something as usable for general programming as Python, as easy for statistics as R, as natural for string processing as Perl, as powerful for linear algebra as Matlab, as good at gluing programs together as the shell. Something that is dirt simple to learn, yet keeps the most serious hackers happy. We want it interactive and we want it compiled.
 
 (Did we mention it should be as fast as C?)
 
@@ -1316,11 +1316,11 @@ The P versus NP problem asks whether every problem whose solution can be verifie
 
 -
 
-G. W. Leibniz, The True Method (1677); quoted in L. Fortnow, “The True Method,” Computational Complexity blog, July 1, 2026, https://blog.computationalcomplexity.org/2026/07/the-true-method.html.
+G. W. Leibniz, The True Method (1677); quoted in L. Fortnow, “The True Method,” Computational Complexity blog, July 1, 2026, https://blog.computationalcomplexity.org/2026/07/the-true-method.html (English translation made with ChatGPT, per Fortnow’s reply in the comments).
 
 -
 
-Air Canada Flight 143, July 23, 1983. The fuel quantity was computed in pounds instead of kilograms during Canada’s conversion to metric units; the aircraft ran out of fuel and landed at Gimli, Manitoba, on a disused runway in service as a drag strip. See M. Williams, “The 156-tonne Gimli Glider,” Flight Safety Australia, July-August 2003.
+Air Canada Flight 143, July 23, 1983. The fuel quantity was computed in pounds instead of kilograms during Canada’s conversion to metric units; the aircraft ran out of fuel and landed at Gimli, Manitoba, on a disused runway in service as a drag strip. G. H. Lockwood, Final Report of the Board of Inquiry Investigating the Circumstances of an Accident Involving the Air Canada Boeing 767 Aircraft C-GAUN That Effected an Emergency Landing at Gimli, Manitoba on the 23rd Day of July, 1983 (Ottawa: Minister of Supply and Services Canada, 1985), pp. 9, 27-29, https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (accessed November 2026). See also M. Williams, “The 156-tonne Gimli Glider,” Flight Safety Australia, July-August 2003.
 
 -
 

@@ -497,7 +497,7 @@ curl -fsSL https://claude.ai/install.sh | bash   # macOS
 
 Success: claude --version prints a number followed by (Claude Code). If it says the command is not found, open a new terminal first, since the installer changes the PATH.
 
-The Claude desktop app is a separate download and is not what is needed here. The two share one login, so having the app means being signed in already, but the command above is still required.10 On Windows, Git for Windows is recommended rather than required: with it Claude Code can use a Bash shell, and without it Claude Code uses PowerShell instead.11
+The Claude desktop app is a separate download and is not what is needed here. The two share one login, so having the app means being signed in already, but the command above is still required. On Windows, Git for Windows is recommended rather than required: with it Claude Code can use a Bash shell, and without it Claude Code uses PowerShell instead.10
 
 2. Let Claude Code install the rest. Everything else, Git, VS Code, its extensions, Julia at the pinned version, and the course packages, is installed by Claude Code following a written procedure the course supplies. Follow SETUP.md, which is four short human steps; it detects what is already on the machine and installs only what is missing, so nothing is removed or reconfigured. It lives in the course materials repository, which the setup clones; nothing needs downloading by hand.
 
@@ -509,11 +509,11 @@ If a step fails, paste the error into Claude Code and let it fix it. Recovering 
 
 NoteWhich Anthropic account? Pro, Max, Team, Console
 
-“Claude Code requires a Pro, Max, Team, Enterprise, or Console account. The free Claude.ai plan does not include Claude Code access.”12 The course assumes at least the Pro plan (the individual subscription); Max is Pro with higher limits, Team and Enterprise are organizational, and a Console account bills API use pay-as-you-go. Prices: https://claude.com/pricing.
+“Claude Code requires a Pro, Max, Team, Enterprise, or Console account. The free Claude.ai plan does not include Claude Code access.”11 The course assumes at least the Pro plan (the individual subscription); Max is Pro with higher limits, Team and Enterprise are organizational, and a Console account bills API use pay-as-you-go. Prices: https://claude.com/pricing.
 
 NoteSomething already installed, or claude “not recognized”?
 
-Nothing needs removing: SETUP.md probes for each tool and verifies what is present instead of reinstalling it (the Julia VS Code extension finds an existing Julia automatically13). If claude is “not recognized”, the installer’s PATH change has not reached the open terminal yet: close it and open a new one.
+Nothing needs removing: SETUP.md probes for each tool and verifies what is present instead of reinstalling it (the Julia VS Code extension finds an existing Julia automatically12). If claude is “not recognized”, the installer’s PATH change has not reached the open terminal yet: close it and open a new one.
 
 ## 8. How the course’s files move
 
@@ -571,15 +571,11 @@ Fuel-use data: $\alpha$ is the average of compact (0.16 gal/hr) and large (0.39 
 
 -
 
-“Quickstart,” Claude Code documentation, https://code.claude.com/docs/en/quickstart (accessed August 2026). The native installer commands, the claude --version check, the note that a new terminal may be needed, and the Git-for-Windows recommendation are all from its Step 1.
+“Quickstart,” Claude Code documentation, https://code.claude.com/docs/en/quickstart (accessed August 2026). The native installer commands, the claude --version check, and the Git-for-Windows recommendation are all from its Step 1.
 
 -
 
-“Quickstart,” Claude Code documentation, https://code.claude.com/docs/en/quickstart (accessed August 2026). The native installer commands, the claude --version check, the note that a new terminal may be needed, and the Git-for-Windows recommendation are all from its Step 1.
-
--
-
-“Quickstart,” Claude Code documentation, https://code.claude.com/docs/en/quickstart (accessed August 2026). The native installer commands, the claude --version check, the note that a new terminal may be needed, and the Git-for-Windows recommendation are all from its Step 1.
+“Quickstart,” Claude Code documentation, https://code.claude.com/docs/en/quickstart (accessed August 2026). The native installer commands, the claude --version check, and the Git-for-Windows recommendation are all from its Step 1.
 
 -
 
