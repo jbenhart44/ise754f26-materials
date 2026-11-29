@@ -101,7 +101,7 @@ Locating a new facility at a region’s center of population does not reduce the
 
 Every data source in the next section is one of a small number of things the federal government defines, and they are arranged in a hierarchy. Knowing the hierarchy is what makes the choice in Sec. 3 a choice rather than a guess.
 
-The largest unit is the combined statistical area, or CSA.1 The Raleigh-Durham-Cary CSA is one, and it divides a step below into two metropolitan statistical areas, Durham-Chapel Hill and Raleigh-Cary. That division is one the data itself makes obvious: the airport and the thin population between the two halves show up in almost any analysis of the region.
+The largest unit is the combined statistical area, or CSA.1 The Raleigh-Durham-Cary CSA is one, and it divides a step below into two metropolitan statistical areas, Durham-Chapel Hill and Raleigh-Cary, along with three micropolitan statistical areas, Henderson, Sanford and Anderson Creek. That division is one the data itself makes obvious: the airport and the thin population between the two halves show up in almost any analysis of the region.
 
 Underneath, all of it is built on counties. Each of North Carolina’s hundred counties either belongs to a combined statistical area or stands alone as a county, and there is nothing in between: no county is partly in, and none is left out.
 
@@ -1414,7 +1414,7 @@ A mile and a half is a small movement, and reporting it honestly is more useful 
 
 -
 
-The Census Bureau’s combined statistical area map, from which the hierarchy in this section is taken: CSA Wall Map, March 2020.
+The combined statistical areas, metropolitan and micropolitan areas and counties of this section are as the Census Bureau’s wall map draws them, July 2023 edition: CSA Wall Map, July 2023.
 
 -
 
@@ -1422,7 +1422,7 @@ U.S. Census Bureau, Combined Statistical Areas of the United States and Puerto R
 
 -
 
-The exact average distance from an arbitrary point to a uniformly distributed point in a disk is collected in R. E. Stone, “Some Average Distance Results,” Transportation Science 25(1), February 1991, pp. 83–91: eq. (16) for a point inside the circle and eq. (24) for one outside it. The centroid case is in R. C. Larson and A. R. Odoni, Urban Operations Research, Prentice-Hall, 1981, table 3-1; the exterior result restates S. Eilon, C. D. T. Watson-Gandy and N. Christofides, Distribution Management, Hafner, 1971, formula 8.2, whose earliest form is N. Christofides and S. Eilon, “Expected distances in distribution problems,” Operational Research Quarterly 20, 1969, pp. 437–443.
+The exact average distance from an arbitrary point to a uniformly distributed point in a disk is collected in R. E. Stone, “Some Average Distance Results,” Transportation Science 25(1), February 1991, pp. 83–91: eq. (16) for a point inside the circle and eq. (24) for one outside it. The centroid case is in R. C. Larson and A. R. Odoni, Urban Operations Research, Prentice-Hall, 1981, table 3-1; the exterior result restates S. Eilon, C. D. T. Watson-Gandy and N. Christofides, Distribution Management, Hafner, 1971, formula 8.2.
 
 -
 
