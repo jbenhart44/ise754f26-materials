@@ -821,7 +821,7 @@ Markers 190 and 295 at $TC =$ 1340, or markers 270 and 420 at $TC =$ 1050, accor
 
 ## 6. ALA procedure
 
-Given initial NF locations, ALA local improvement procedure finds optimal EF allocations and then finds optimal NF locations for these allocations, continuing to alternate until no further EF allocation changes are made. Introduced by Cooper in 1963, ALA is still the best heuristic for the LA problem. Since the ALA procedure finds only a local optima, the procedure should be applied multiple times using different initial NF locations, keeping the best solution found as the final solution. This type of repeated application of a local improvement procedure is termed a multistart metaheuristic.
+Given initial NF locations, ALA local improvement procedure finds optimal EF allocations and then finds optimal NF locations for these allocations, continuing to alternate until no further EF allocation changes are made. Introduced by Cooper in 1964,1 ALA is still the best heuristic for the LA problem. Since the ALA procedure finds only a local optimum, the procedure should be applied multiple times using different initial NF locations, keeping the best solution found as the final solution. This type of repeated application of a local improvement procedure is termed a multistart metaheuristic.
 
 Model 3 formulation: Alternating location–allocation algorithm
 
@@ -1087,7 +1087,7 @@ Service centers at Charlotte and Cary, at 3.94 hundred million person-miles; 0.6
 
 Determining the best retail warehouse locations is an example of a location–allocation problem, where the EFs are population centroids (e.g., ZIP codes). Table 4 lists the best locations for a given number of warehouses. It is assumed that the warehouses serve retail customers located throughout the continental U.S. in proportion to population. Only outbound transport costs are used in making the location decision; it is reasonable to ignore inbound transport as long as suppliers are located uniformly throughout the country so that the inbound transport costs to each warehouse is approximately the same at any location. As can be seen in the table, the best single warehouse location (Bloomington, Indiana) is not the best location as the number of warehouses increases, while the warehouse in Palmdale, California remains in the best west coast location until a second west coast warehouse in Tacoma, Washington is added as part of the six-warehouse solution.
 
-Table 4: Best Retail Warehouse Locations.1
+Table 4: Best Retail Warehouse Locations.2
 
 | Number of Locations | Warehouse Location | | |
 |---|---|---|---|
@@ -1220,6 +1220,10 @@ It is not an odd place for it. Driving I-4 some years after seeing the table, an
 One warehouse: 31.1 mi N of Evansville, IN. Nine: the table’s Lakeland, Chicago, Tacoma and Denver among them.
 
 ## Endnotes
+
+-
+
+L. Cooper, “Heuristic Methods for Location–Allocation Problems,” SIAM Review 6, no. 1 (1964): 37–53, p. 46, where it is the “alternate location and allocation algorithm,” https://doi.org/10.1137/1006005.
 
 -
 

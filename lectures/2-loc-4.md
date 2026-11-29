@@ -1030,12 +1030,7 @@ $$
 \begin{aligned}
 TPC_\text{act} &= \max_{f < f_\text{max}}
 \left\{ TPC_\text{min},\; TPC_0 \left( \frac{f}{f_0} \right)^{\beta} \right\},\\[4pt]
-\beta &= \begin{cases}
-0.62, & \text{Hand tool mfg.}\\
-0.48, & \text{Construction}\\
-0.41, & \text{Chemical processing}\\
-0.23, & \text{Medical centers}
-\end{cases}
+\beta &\approx 0.65 \quad \text{(manufacturing)}
 \end{aligned}
 \tag{4}
 $$
@@ -1287,4 +1282,4 @@ M. S. Daskin, Network and Discrete Location: Models, Algorithms, and Application
 
 -
 
-R. P. Rumelt, Note on Strategic Cost Dynamics, POL 1999-1.2, Exhibit 2, reporting a study of scale exponents across products. The general guess of $b = -0.35$ for manufacturing facilities is from the same page. Exhibit 2’s label column is printed one row low in the original; the bands above are aligned so that the shares sum to 100% and the general guess falls in the modal band.
+R. P. Rumelt, Note on Strategic Cost Dynamics, POL 1999-1.2, p. 3, gives $b = -0.35$ as a general guess for manufacturing facilities, with $b$ the exponent on average unit cost; on total cost the exponent is $\beta = 1 + b = 0.65$.
