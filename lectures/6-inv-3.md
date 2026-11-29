@@ -504,7 +504,13 @@ ctqsim (generic function with 1 method)
 
 Where the arrival rate differs from hour to hour, the arrivals of some hours can exceed capacity, and the excess demand not served in an hour is carried into the next. The recursion follows that excess hour by hour. Like simulation, the recursion is used only to estimate the cycle time, here by hand. What makes the recursion work is that there have to be arrivals exceeding capacity for multiple periods to allow work to carry over. That then represents the majority of the cycle time: the overflow waiting time, which more than overwhelms the stochastic waiting within a period, which Eq. 5 leaves out.
 
-A small day shows what the recursion does. Customers arrive at 5, 7, 20, 30, 4, 10, 15, and 5 an hour over the eight hours a shop is open, and the shop can serve 15 an hour. Hours 1 and 2 serve everyone. In hour 3, 20 arrive and 15 are served, so 5 are carried into hour 4, where 30 more arrive and 20 are carried on; in hours 5 to 7 fewer than 15 arrive, and the 20 are worked down to 9, then 4, and 4 again, until hour 8 clears them. Fig. 2 draws the day, and Table 3 sets it out hour by hour:
+A small day shows what the recursion does. Customers arrive at
+
+$$
+5, 7, 20, 30, 4, 10, 15, 5
+$$
+
+an hour over the eight hours a shop is open, and the shop can serve 15 an hour. Hours 1 and 2 serve everyone. In hour 3, 20 arrive and 15 are served, so 5 are carried into hour 4, where 30 more arrive and 20 are carried on; in hours 5 to 7 fewer than 15 arrive, and the 20 are worked down to 9, then 4, and 4 again, until hour 8 clears them. Fig. 2 draws the day, and Table 3 sets it out hour by hour:
 
 Show the code that draws this figure
 
@@ -621,7 +627,13 @@ One nice thing about the model is that it has an upper bound. The bound assumes 
 
 Example 2: Barbershop
 
-On an average day, customers are expected to arrive to a barbershop at rates of 5, 7, 20, 32, 6, 15, 45, and 12 per hour for the eight hours that the shop will be open. The arrivals during each hour are totally random and each haircut takes exactly 20 minutes. All customers in the shop at closing will continue to be processed. The shop has five barbers, each paid $w = \$20$ an hour whether or not there is a customer to serve. A haircut is $p = \$30$ and costs nothing more to give, $c = 0$, and a wait reduces its value by $x_g = 20\%$ every $t_g = 0.5$ hour. Determine the time a customer waits with five barbers, and the number of barbers that maximizes total profit.
+On an average day, customers are expected to arrive to a barbershop at rates of
+
+$$
+5, 7, 20, 32, 6, 15, 45, 12
+$$
+
+per hour for the eight hours that the shop will be open. The arrivals during each hour are totally random and each haircut takes exactly 20 minutes. All customers in the shop at closing will continue to be processed. The shop has five barbers, each paid $w = \$20$ an hour whether or not there is a customer to serve. A haircut is $p = \$30$ and costs nothing more to give, $c = 0$, and a wait reduces its value by $x_g = 20\%$ every $t_g = 0.5$ hour. Determine the time a customer waits with five barbers, and the number of barbers that maximizes total profit.
 
 Example 2(a): Five barbers
 

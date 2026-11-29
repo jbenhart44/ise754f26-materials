@@ -536,7 +536,7 @@ Base geography (coastline, state boundaries, Great Lakes) is from Natural Earth 
 
 -
 
-Before Raleigh, the General Assembly had no permanent home, meeting in turn at New Bern, Hillsborough, Fayetteville, and Tarboro. In 1788 a convention resolved to fix the seat of government centrally, within ten miles of Isaac Hunter’s plantation in Wake County, with Fayetteville the chief rival; rather than adopt an existing town, commissioners laid out a new capital there on land bought from Joel Lane in 1792. “Capitals, Colonial and State,” NCpedia (State Library of North Carolina), https://www.ncpedia.org/capitals-colonial-and-state (accessed July 2026).
+Before Raleigh, the General Assembly had no permanent home, meeting in turn at New Bern, Hillsborough, Fayetteville, and Tarboro. In 1788 a convention resolved to fix the seat of government centrally, within ten miles of Isaac Hunter’s plantation in Wake County, with Fayetteville the chief rival; rather than adopt an existing town, commissioners laid out a new capital there on land bought from Joel Lane. “Capitals, Colonial and State,” NCpedia (State Library of North Carolina), https://www.ncpedia.org/capitals-colonial-and-state (accessed July 2026).
 
 -
 

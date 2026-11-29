@@ -1085,7 +1085,7 @@ Service centers at Charlotte and Cary, at 3.94 hundred million person-miles; 0.6
 
 ### Best retail warehouse locations
 
-Determining the best retail warehouse locations is an example of a location–allocation problem, where the EFs are population centroids (e.g., ZIP codes). Table 4 lists the best locations for a given number of warehouses. It is assumed that the warehouses serve retail customers located throughout the continental U.S. in proportion to population. Only outbound transport costs are used in making the location decision; it is reasonable to ignore inbound transport as long as suppliers are located uniformly throughout the country so that the inbound transport costs to each warehouse is approximately the same at any location. As can be seen in the table, the best single warehouse location (Bloomington, Indiana) is not the best location as the number of warehouses increases, while the warehouse in Palmdale, California remains in the best west coast location until a second west coast warehouse in Tacoma, Washington is added as part of the five-warehouse solution.
+Determining the best retail warehouse locations is an example of a location–allocation problem, where the EFs are population centroids (e.g., ZIP codes). Table 4 lists the best locations for a given number of warehouses. It is assumed that the warehouses serve retail customers located throughout the continental U.S. in proportion to population. Only outbound transport costs are used in making the location decision; it is reasonable to ignore inbound transport as long as suppliers are located uniformly throughout the country so that the inbound transport costs to each warehouse is approximately the same at any location. As can be seen in the table, the best single warehouse location (Bloomington, Indiana) is not the best location as the number of warehouses increases, while the warehouse in Palmdale, California remains in the best west coast location until a second west coast warehouse in Tacoma, Washington is added as part of the six-warehouse solution.
 
 Table 4: Best Retail Warehouse Locations.1
 
@@ -1110,7 +1110,7 @@ Table 4: Best Retail Warehouse Locations.1
 | | Dallas, TX | Gainesville, GA | Tacoma, WA |
 | | Lakeland, FL | Denver, CO | Oakland, CA |
 | 10 | Newark, NJ | Alhambra, CA | Rockford, IL |
-| | Palistine, TX | Gainesville, GA | Tacoma, WA |
+| | Palestine, TX | Gainesville, GA | Tacoma, WA |
 | | Lakeland, FL | Denver, CO | Oakland, CA |
 | | Mansfield, OH | | |
 
