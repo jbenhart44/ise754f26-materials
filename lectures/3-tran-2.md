@@ -85,7 +85,7 @@ Figure 4: An LTL terminal from the air, and the T-shape that is best at 150 to 2
 
 ### 1.3 Hours of service
 
-The Federal Motor Carrier Safety Administration’s Hours-of-Service (HOS) regulations provide constraints on the number of hours that a driver can operate a truck: “Drivers may drive up to 11 hours in the 14-hour on-duty window after they come on duty following 10 or more consecutive hours off duty.”4 The HOS regulations effectively limit the total distance traveled by a single driver in a day to around 400 miles. As a result, a DC is limited to serving customers located within a 200 mile radius if it is desired that drivers return to a home location each day. Similar considerations result in a 200-mile maximum separation between LTL terminals. Team drivers can be used to allow almost continual operation, where each driver must rest at least eight consecutive hours in the sleeper berth per HOS regulations.
+The Federal Motor Carrier Safety Administration’s Hours-of-Service (HOS) regulations provide constraints on the number of hours that a driver can operate a truck: Drivers may drive up to 11 hours in the 14-hour on-duty window after they come on duty following 10 or more consecutive hours off duty.4 The HOS regulations effectively limit the total distance traveled by a single driver in a day to around 400 miles. As a result, a DC is limited to serving customers located within a 200 mile radius if it is desired that drivers return to a home location each day. Similar considerations result in a 200-mile maximum separation between LTL terminals. Team drivers can be used to allow almost continual operation, where each driver must rest at least eight consecutive hours in the sleeper berth per HOS regulations.
 
 The 400-mile day is why the 250-mile threshold in Sec. 2 matters: inside it a driver can deliver and return the same day.
 
@@ -316,24 +316,24 @@ Show the code that computes every row
 # Code block 1: the bottom-up TL cost per mile in 2004
 defl = 100/132                     # PPI TL 2004 / PPI TL 2018
 
-prime, over, infl = 0.0475, 0.0200, 0.0270
+prime, over, infl = 0.0475, 0.0200, 0.0244
 nom = prime + over                 # nominal interest rate
 i   = nom - infl                   # real rate, the cost of capital
 
 N     = 754_000/103_945            # avg mi to replacement / mi per yr
-IV    = 175_000*defl               # new tractor-trailer, deflated to 2004
+IV    = 175_000*(100/129.8)        # new truck, Nov 2014, to 2004
 svpct = 0.20
 SV    = svpct*IV
 IVeff = IV - SV*(1 + i)^(-N)
 K     = IVeff * (i / (1 - (1 + i)^(-N)))
 
 mi   = 103_945                     # mi/yr
-mpg  = 4.5                         # mi/gal
-gal  = 1.78                        # $/gal
+mpg  = 5.8                         # mi/gal, fully loaded
+gal  = 1.810                       # $/gal, 2004 average
 fpm  = gal/mpg                     # $/mi
 fuel = fpm * mi                    # $/yr
-tri  = 0.34 * 2.18 * mi * defl     # $0.34/mi in 1988, up then back
-wage = defl * 45_330/(1 - 0.30)    # mean wage, grossed up for benefits
+tri  = 0.364 * 2.18 * mi * defl    # $0.364/mi in 1988, up then back
+wage = 45_330*(100/124.0)/(1 - 0.30) # May 2017, to 2004, + benefits
 OC   = fuel + tri + wage
 cpm  = (OC + K)/mi                 # $/mi, what the table reports
 
@@ -396,31 +396,31 @@ Table 4: The bottom-up estimate of TL cost per mile in 2004.
 | Prime rate6 | | 4.75% |
 | Increase over prime | | 2.00% |
 | Nominal interest rate | | 6.75% |
-| Current inflation rate7 | | 2.70% |
-| Real interest rate | $i$ | 4.05% |
+| Current inflation rate7 | | 2.44% |
+| Real interest rate | $i$ | 4.31% |
 | Lease | | |
 | Economic life (yr)8 | $N$ | 7.25 |
-| Investment cost (\$)9 | $IV$ | 132,576 |
+| Investment cost (\$)9 | $IV$ | 134,823 |
 | Salvage percentage | | 20.00% |
-| Salvage value (\$) | $SV$ | 26,515 |
-| Effective investment cost (\$) | $IV^{\text{eff}}$ | 112,695 |
-| Capital recovery cost (\$/yr) | $K$ | 18,240 |
+| Salvage value (\$) | $SV$ | 26,965 |
+| Effective investment cost (\$) | $IV^{\text{eff}}$ | 114,968 |
+| Capital recovery cost (\$/yr) | $K$ | 18,792 |
 | Costing | | |
 | Annual mileage (mi)10 | $q$ | 103,945 |
-| Fuel efficiency (mi/gal)11 | | 4.5 |
-| Fuel cost per gallon (\$/gal)12 | | 1.780 |
-| Fuel cost (\$/mi) | | 0.3956 |
-| Annual fuel cost (\$/yr) | | 41,116 |
-| Tire, repair, insurance (\$/yr)13 | | 58,367 |
-| Driver salary with benefits (\$/yr)14 | | 49,058 |
-| Operating cost (\$/yr) | $OC$ | 148,541 |
-| Operating cost per mile (\$/mi) | | 1.43 |
-| Annual investment cost (\$/yr) | | 18,240 |
+| Fuel efficiency (mi/gal)11 | | 5.8 |
+| Fuel cost per gallon (\$/gal)12 | | 1.810 |
+| Fuel cost (\$/mi) | | 0.3121 |
+| Annual fuel cost (\$/yr) | | 32,438 |
+| Tire, repair, insurance (\$/yr)13 | | 62,487 |
+| Driver salary with benefits (\$/yr)14 | | 52,224 |
+| Operating cost (\$/yr) | $OC$ | 147,148 |
+| Operating cost per mile (\$/mi) | | 1.42 |
+| Annual investment cost (\$/yr) | | 18,792 |
 | Investment cost per mile (\$/mi) | | 0.18 |
-| Total annual cost (\$/yr) | | 166,781 |
+| Total annual cost (\$/yr) | | 165,940 |
 | Cost per mile (\$/mi) | $AC$ | 1.60 |
 
-The \$1.60 is not an observed price, and Table 4 is where it comes from. It is built from a lease and an operating cost: a tractor-trailer with an economic life of 7.25 years and an effective investment cost of \$112,695 recovers \$18,240 a year in capital, and over 103,945 annual miles the operating cost, fuel at 4.5 mi/gal, tires, repair, insurance, and a driver salary of \$49,058, comes to \$148,541 a year. Together that is \$166,781 a year, which over those miles is the \$1.60.
+The \$1.60 is not an observed price, and Table 4 is where it comes from. It is built from a lease and an operating cost: a tractor-trailer with an economic life of 7.25 years and an effective investment cost of \$114,968 recovers \$18,792 a year in capital, and over 103,945 annual miles the operating cost, fuel at 5.8 mi/gal, tires, repair, insurance, and a driver salary of \$52,224, comes to \$147,148 a year. Together that is \$165,940 a year, which over those miles is the \$1.60.
 
 Where the capital recovery cost comes from. The lease line is the one part of the table that is not simply a price looked up somewhere. A truck is bought once and used for years, while fuel and wages are paid continuously, and the two cannot be added until they are put on the same footing. Capital recovery cost does that: it is the equivalent uniform annual amount that a one-time investment and its eventual salvage value come to, at an interest rate that is the cost of capital.
 
@@ -1378,35 +1378,35 @@ Tare weight is defined in Lecture 3.1, Sec. 8: tare = gross vehicle weight − p
 
 -
 
-J. J. Bartholdi III and K. R. Gue, “The Best Shape for a Crossdock,” Transportation Science 38(2), pp. 235–244, © 2004 INFORMS. Recorded in the slide’s own speaker notes.
+J. J. Bartholdi III and K. R. Gue, “The Best Shape for a Crossdock,” Transportation Science 38(2), pp. 235–244, © 2004 INFORMS, https://doi.org/10.1287/trsc.1030.0077.
 
 -
 
-The aerial photograph is of the Watkins terminal facility at Northland Park, from TranSystems, Terminal Architectural Design: Projects, http://www.transystems.com/Home/Services/Integrated-Service-Offerings/T/Terminal-Architectural-Design/Projects/Watkins-Terminal-Facility---Northland-Park.aspx. The T-shape layout is from Bartholdi and Gue, cited above.
+The aerial photograph is of the Watkins terminal facility at Northland Park, from TranSystems, Terminal Architectural Design: Projects, archived 5 July 2011, https://web.archive.org/web/20110705100426/http://www.transystems.com/Home/Services/Integrated-Service-Offerings/T/Terminal-Architectural-Design/Projects/Watkins-Terminal-Facility---Northland-Park.aspx. The T-shape layout is from Bartholdi and Gue, cited above.
 
 -
 
-Federal Motor Carrier Safety Administration, Summary of Hours of Service Regulations. The term is also defined in Lecture 3.1, Sec. 8; what this section adds is the three distances it fixes.
+Federal Motor Carrier Safety Administration, Summary of Hours of Service Regulations, https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations. The term is also defined in Lecture 3.1, Sec. 8; what this section adds is the three distances it fixes.
 
 -
 
-Operating margin for the trucking industry, from A. Damodaran, Margins by Sector (US), NYU Stern, http://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html.
+After-tax operating margin (unadjusted) for the trucking industry, January 2016, from A. Damodaran, Margins by Sector (US), NYU Stern, archived https://web.archive.org/web/20160119021207/http://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html.
 
 -
 
-Prime rate: Financial Forecast Center, Prime Interest Rate Forecast, http://www.forecasts.org/prime.htm.
+Prime rate, February 2020: Financial Forecast Center, WSJ Prime Rate Forecast, archived https://web.archive.org/web/20200224200256/http://www.forecasts.org/prime.htm.
 
 -
 
-Inflation rate: Financial Forecast Center, U.S. Inflation Rate Forecast, http://www.forecasts.org/inflation.htm.
+Inflation rate, the forecast for January 2020 as read in February 2020, with the prime rate: Financial Forecast Center, U.S. Inflation Rate Forecast, archived https://web.archive.org/web/20200117232108/http://www.forecasts.org/inflation.htm.
 
 -
 
-Economic life is 754,000 miles to replacement over 103,945 miles a year, both from the American Transportation Research Institute, An Analysis of the Operational Costs of Trucking, October 2017, http://atri-online.org/wp-content/uploads/2017/10/ATRI-Operational-Costs-of-Trucking-2017-10-2017.pdf.
+Economic life is 754,000 miles to replacement over 103,945 miles a year, both from the American Transportation Research Institute, An Analysis of the Operational Costs of Trucking, October 2017, https://truckingresearch.org/wp-content/uploads/2017/10/ATRI-Operational-Costs-of-Trucking-2017-10-2017.pdf.
 
 -
 
-Tractor-trailer purchase price: FleetOwner, “Big rigs, big costs,” https://www.fleetowner.com/blog/big-rigs-big-costs.
+Tractor-trailer purchase price, the top of a \$140,000 to \$175,000 range from Frost & Sullivan: Sean Kilcarr, “Big rigs, big costs,” FleetOwner, 19 November 2014, https://www.fleetowner.com/perspectives/trucks-at-work/article/21691504/big-rigs-big-costs.
 
 -
 
@@ -1414,19 +1414,19 @@ Annual mileage: the same ATRI report as the economic life above.
 
 -
 
-Fuel efficiency: p. 10 of the truck-shipment working paper the cost estimate is built on.
+Fuel efficiency: about 5.8 mi/gal for a fully loaded five-axle van, p. 10 of the truck-shipment working paper the cost estimate is built on.
 
 -
 
-Diesel price: U.S. Energy Information Administration, Gasoline and Diesel Fuel Update, https://www.eia.gov/petroleum/gasdiesel/.
+Diesel price: U.S. No. 2 diesel retail, 2004 annual average, from the U.S. Energy Information Administration, U.S. No 2 Diesel Retail Prices, https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMD_EPD2D_PTE_NUS_DPG&f=A.
 
 -
 
-\$0.34 per mile in 1988, from p. 10 of the same working paper, carried forward by a factor of 2.18 with the U.S. Bureau of Labor Statistics CPI Inflation Calculator, https://data.bls.gov/cgi-bin/cpicalc.pl, and multiplied by the annual mileage.
+\$0.364 per mile in 1988, the tire, repair and overhead costs of a fully loaded (78,000 lb) five-axle 53-ft van (Table 1.2, p. 5, of the same working paper), carried forward by a factor of 2.18, January 1988 to August 2018, with the U.S. Bureau of Labor Statistics CPI Inflation Calculator, https://data.bls.gov/cgi-bin/cpicalc.pl, and multiplied by the annual mileage.
 
 -
 
-Mean wage, grossed up by $1/(1 - 0.30)$ because benefits are stated as a share of total compensation: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, 53-3032 heavy and tractor-trailer truck drivers, https://www.bls.gov/oes/current/oes533032.htm.
+Mean wage of heavy and tractor-trailer truck drivers in the truck transportation industry, May 2017, grossed up by $1/(1 - 0.30)$ because benefits are stated as a share of total compensation: U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, 53-3032, archived https://web.archive.org/web/20180823071514/https://www.bls.gov/oes/current/oes533032.htm.
 
 -
 
@@ -1454,15 +1454,15 @@ National Motor Freight Traffic Association, National Motor Freight Classificatio
 
 -
 
-Reproduced from a published extract of the National Motor Freight Classification; the tariff book itself is sold by the National Motor Freight Traffic Association, https://store.nmfta.org/.
+Reproduced from a published extract of the National Motor Freight Classification; the tariff book itself is sold by the National Motor Freight Traffic Association, https://www.nmfta.org/.
 
 -
 
-Ocean: 67.7 m3 interior against a 26,700 kg payload for a 40-ft dry container, ISO 668. Air: the IATA volumetric divisor of 6,000 cm3/kg, as set out by Maersk, “Air Cargo Chargeable Weight,” 10 March 2025, and DHL Global Forwarding, “Calculating Chargeable Weights.” Accessed 18 September 2026.
+Ocean: 67.7 m3 interior against a 26,700 kg payload for a 40-ft dry container; the payload and the interior dimensions, 12.029 by 2.350 by 2.392 m, are from SeaRates, 40’ Standard Container: Internal and External Dimensions, archived https://web.archive.org/web/20191117145349/https://www.searates.com/reference/equipment/2/. Air: the IATA volumetric divisor of 6,000 cm3/kg, as set out by Maersk, “Air Cargo Chargeable Weight,” 10 March 2025, and DHL Global Forwarding, “Calculating Chargeable Weights.” Accessed 18 September 2026.
 
 -
 
-Boeing 777F payload and hold volume from flugzeuginfo.net, accessed 18 September 2026.
+Boeing 777 Freighter payload of 224,900 lb (102,010 kg), Boeing, 777 Design Highlights, https://www.boeing.com/commercial/777/design-highlights; total cargo volume of 23,051 ft3 (653 m3), Boeing, Technical Characteristics: Boeing 777 Freighter, archived https://web.archive.org/web/20130114052706/http://www.boeing.com/commercial/777family/pf/pf_freighter_product.html.
 
 -
 

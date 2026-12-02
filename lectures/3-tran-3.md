@@ -1441,7 +1441,7 @@ The cost might still be worth incurring if the customer wants to be able to chan
 
 -
 
-Kate Gibson, “What products could be affected by the port strike?” CBS News, October 3, 2024: “More than 75% of U.S. bananas arrive at ports handled by the International Longshoremen’s Association.” https://www.cbsnews.com/news/port-strike-east-gulf-chocolate-bananas-whiskey/ (accessed 2026-10-02).
+Kate Gibson, “What products could be affected by the port strike?” CBS News, October 3, 2024: “More than 75% of U.S. bananas arrive at ports handled by the International Longshoremen’s Association, or ILA, according to the farm bureau.” https://www.cbsnews.com/news/port-strike-east-gulf-chocolate-bananas-whiskey/ (accessed 2026-10-02).
 
 -
 
@@ -1449,12 +1449,12 @@ IATA, “Air Cargo Tariffs and Rules: What You Need to Know,” July 27, 2021: �
 
 -
 
-CSCMP’s 33rd Annual State of Logistics Report, as reported in John Schulz, “State of Logistics 2022: Out of sync,” Logistics Management, 2022.
+Kearney, State of Logistics Report 2022: Executive Summary, CSCMP’s 33rd Annual State of Logistics Report, presented by Penske Logistics, 2022, p. 1.
 
 -
 
-Kate Gibson, “What products could be affected by the port strike?” CBS News, October 3, 2024: “More than 75% of U.S. bananas arrive at ports handled by the International Longshoremen’s Association.” https://www.cbsnews.com/news/port-strike-east-gulf-chocolate-bananas-whiskey/ (accessed 2026-10-02).
+Kate Gibson, “What products could be affected by the port strike?” CBS News, October 3, 2024: “More than 75% of U.S. bananas arrive at ports handled by the International Longshoremen’s Association, or ILA, according to the farm bureau.” https://www.cbsnews.com/news/port-strike-east-gulf-chocolate-bananas-whiskey/ (accessed 2026-10-02).
 
 -
 
-Hall, R.W., 1985, “Dependence between shipment size and mode in freight transportation,” Transportation Science 19(4):436–444.
+Hall, R.W., 1985, “Dependence between shipment size and mode in freight transportation,” Transportation Science 19(4):436–444, https://doi.org/10.1287/trsc.19.4.436.

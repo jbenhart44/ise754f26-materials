@@ -656,7 +656,7 @@ Solving report
   Primal bound      30
   Dual bound        30
   Gap               0% (tolerance: 0.01%)
-  P-D integral      0.000146121303386
+  P-D integral      0.000129494678698
   Solution status   feasible
                     30 (objective)
                     0 (bound viol.)
@@ -687,19 +687,19 @@ A solver does a great deal more than the nine nodes of Ex. 1. It removes variabl
 
 Presolve is the cheapest of those and the easiest to see. From $2x_1 + 2x_2 \leq 1$ with $x_1, x_2 \geq 0$ and integer, it follows that $x_1 = x_2 = 0$, so both variables and the constraint can be removed before the search starts.
 
-Over 2001 to 2020 the machines got about 20 times faster and the algorithms about 50 times better, which is roughly a thousandfold together.3 That is a large number, and it is much smaller than what came before it: the growth did not extend far past 2000, and the largest single step was taken in the 1990s. What was taken then was a backlog. Some thirty years of theory on cutting planes and on presolve had been published and left unimplemented, and one release of one solver put as much of it into code as its authors could manage.45
+Over 2001 to 2020 the machines got about 20 times faster and the algorithms about 50 times better, which is roughly a thousandfold together.3 That is a large number, and it is much smaller than what came before it: the growth did not extend far past 2000, and the largest single step was taken in the 1990s. What was taken then was a backlog. Some thirty years of theory on cutting planes and on presolve had been published and left unimplemented, and one release of one solver put as much of it into code as its authors could manage.
 
 Where the step change came from is worth knowing, because it is not the kind of thing that happens twice. CPLEX was the first commercial solver and for most of the 1980s it had the market to itself, which is a position with no reason in it to make the product faster. Meanwhile the published theory on cutting planes and on presolve had been accumulating, largely unimplemented, for some thirty years: work a commercial code could have taken up at any time and had not.
 
-Robert Bixby is the one who eventually spent it, and he had co-founded CPLEX himself. He and two colleagues went through that literature, took the theoretical advances no commercial code had picked up, and implemented as many of them as they could; the work took months rather than years, and one release came out of it more than ten times faster than the one before. Once it was done the other vendors followed.6
+Robert Bixby is the one who eventually spent it, and he had co-founded CPLEX himself. He and two colleagues went through that literature, took the theoretical advances no commercial code had picked up, and implemented as many of them as they could; the work took months rather than years, and one release came out of it more than ten times faster than the one before. Once it was done the other vendors followed.4
 
 That is the mechanism behind the figures above, and it is also the reason to expect the curve to bend. A backlog of unimplemented theory can be cleared once.
 
-The figures for the earlier window are larger and they are a different study. From 1990 to 2014, for MILP solvers, computer speed accounts for about 320,200$\times$ and algorithm improvements for about 580,000$\times$, which together turn ten days of round-the-clock processing in 1990 into one second in 2014. Since 2014 the speed-up has slowed, to something on the order of 5 to 15$\times$, and solver development has gone into other things.7
+The figures for the earlier window are larger and they are a different study. From 1990 to 2014, for MILP solvers, computer speed accounts for about 320,000$\times$ and algorithm improvements for about 580,000$\times$, which together come to about 200 billion.56
 
-Reading the two windows together is what makes the point sharper rather than weaker. Single-thread hardware gains flattened through the 2010s while algorithmic gains did not, so the claim that algorithm improvement has outrun computer speed over the period is more true now than when it was first made.8
+Reading the two windows together is what makes the point sharper rather than weaker. Single-thread hardware gains flattened through the 2010s while algorithmic gains did not, so the claim that algorithm improvement has outrun computer speed over the period is more true now than when it was first made.7
 
-Table 2 is the field a model is handed to. JuMP supports many more than these;9 what the table gives is the few that are used in practice.
+Table 2 is the field a model is handed to. JuMP supports many more than these;8 what the table gives is the few that are used in practice.
 
 Table 2: The commercial and open-source MIP solvers most often used.
 
@@ -771,7 +771,7 @@ The set-notation statement of the problem is Lecture 2.4’s, and it is not rest
 
 The single constraint is what forces the assignment to be complete. Without it the cheapest thing to do is open nothing and serve no one, since every cost in the objective is incurred only by doing something.
 
-Being uncapacitated allows simple heuristics to be used to solve the UFL, and Fig. 4 is the map of them: ADD construction adds one NF at a time, DROP construction drops one at a time, XCHG improvement moves one NF at a time to unoccupied sites, and the HYBRID algorithm combines ADD and DROP construction with XCHG improvement, repeating until no change in $Y$. HYBRID is the default heuristic for the UFL and it is what Lecture 2.4 uses.10 What this lecture adds is the branch on the left, and it is the first time the mathematical side of that tree has reached a runnable implementation.
+Being uncapacitated allows simple heuristics to be used to solve the UFL, and Fig. 4 is the map of them: ADD construction adds one NF at a time, DROP construction drops one at a time, XCHG improvement moves one NF at a time to unoccupied sites, and the HYBRID algorithm combines ADD and DROP construction with XCHG improvement, repeating until no change in $Y$. HYBRID is the default heuristic for the UFL and it is what Lecture 2.4 uses.9 What this lecture adds is the branch on the left, and it is the first time the mathematical side of that tree has reached a runnable implementation.
 
 Figure 4: The resolution rungs of Model 1 in Lecture 2.4, with the MILP branch this lecture adds. Lecture 2.4 built the mathematical formulation and the four heuristic formulations, each heuristic carrying a Logjam implementation and the mathematical one carrying none. The two MILP formulations of Secs. 2.1 and 2.2 share one implementation, which is the JuMP model a solver is handed.
 
@@ -1640,8 +1640,8 @@ prt(grow)
 ───────────────────────────────────
 1       20       420     6     0.00
 2       50     2,550    15     0.20
-3      100    10,100    31     1.09
-4      200    40,200    61     8.84
+3      100    10,100    31     1.07
+4      200    40,200    61     8.91
 ```
 
 Ten times the objects is a hundred times the variables and rather more than a hundred times the work. Sixty seconds covers two hundred objects several times over and three hundred comfortably, and stops somewhere past that rather than running all afternoon on an instance nobody meant to pose. A limit that is never reached costs nothing, which is the argument for always setting one.
@@ -1666,10 +1666,10 @@ prt(loose)
 ```text
     gap  bins  seconds
 ──────────────────────
-  exact    61     8.87
-     1%    61     8.84
-     2%    62     5.51
-     5%    62     5.65
+  exact    61     9.13
+     1%    61     9.21
+     2%    62     5.76
+     5%    62     5.70
 ```
 
 NoteReading a solve that stopped early
@@ -2097,19 +2097,11 @@ Which is why the solver this course uses is asked for the simplex method at ever
 
 -
 
-Gurobi Optimization, MIP basics, http://www.gurobi.com/resources/getting-started/mip-basics, accessed 15 September 2026.
+Gurobi Optimization, Mixed-Integer Programming: An Intro to the Basics, https://www.gurobi.com/resources/blog/mixed-integer-programming-an-introduction-to-the-basics, accessed 29 November 2026.
 
 -
 
 Thorsten Koch, Timo Berthold, Jaap Pedersen and Charlie Vanaret, “Progress in mathematical programming solvers from 2001 to 2020,” EURO Journal on Computational Optimization, vol. 10, 2022, https://doi.org/10.1016/j.ejco.2022.100031.
-
--
-
-Amazing Solver Speedups, a 2015 weblog post collecting the published solver-speed measurements, http://bob4er.blogspot.com/2015/05/amazing-solver-speedups.html, accessed 15 September 2026.
-
--
-
-Dimitris Bertsimas, Statistics and Machine Learning via a Modern Optimization Lens, the 2014-2015 Philip McCord Morse Lecture, INFORMS Annual Meeting, 11 November 2014.
 
 -
 
@@ -2118,6 +2110,10 @@ Bixby’s own account places this at CPLEX version 6.5: the late 1990s, he write
 -
 
 Amazing Solver Speedups, a 2015 weblog post collecting the published solver-speed measurements, http://bob4er.blogspot.com/2015/05/amazing-solver-speedups.html, accessed 15 September 2026.
+
+-
+
+Dimitris Bertsimas, Statistics and Machine Learning via a Modern Optimization Lens, the 2014-2015 Philip McCord Morse Lecture, INFORMS Annual Meeting, 11 November 2014.
 
 -
 

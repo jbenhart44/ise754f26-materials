@@ -1663,12 +1663,12 @@ Wurman, one of Kiva’s three founders, may be the person at NC State who has ha
 
 -
 
-Source: http://phx.corporate-ir.net/External.File?item=UGFyZW50SUQ9MjI5MDQ4fENoaWxkSUQ9LTF8VHlwZT0z&t=1
+Lowe’s, Form 10-K for the fiscal year ended February 3, 2017, Item 1, Supply Chain, https://www.sec.gov/Archives/edgar/data/60667/000006066717000076/lowesform10k.htm.
 
 -
 
-Sec. 4 draws on M. G. Kay, Warehousing, https://mgkay.github.io/Warehousing.pdf.
+Sec. 4 draws on M. G. Kay, Warehousing, North Carolina State University, April 23, 2015, https://mgkay.github.io/Warehousing.pdf.
 
 -
 
-The still is from Kiva Systems’ video of the system, http://www.kivasystems.com/resources (accessed 2011-11-28), which is shown in class. The photograph’s credit is printed on it.
+The still is from Kiva Systems’ video of the system, archived https://web.archive.org/web/20111202183438/http://www.kivasystems.com/resources (accessed 2011-11-28), which is shown in class. The photograph’s credit is printed on it.

@@ -68,7 +68,7 @@ In order to determine the cost to transport a shipment, a quote could just be re
 
 ## 3. U.S. logistics costs
 
-As shown in Table 2, the total U.S. logistics costs for 2021 were \$1.847 trillion, up 11% from 2020.5 This represents 8.03% of the U.S. Gross Domestic Product (GDP). In 1981, the first full year of trucking deregulation, logistics costs were 16.2% of GDP6; in 2000, they were 10.2%,7 and in 2009 they were 7.37%, a record low percentage of GDP until 2020’s 7.22%.8 In 1981, transportation and carrying costs represented 45% and 51% of total costs, respectively9; in 2016, they represented 64% and 29% of the costs, respectively. In 2016, intercity truck transport, full and less-than-truckload (LTL), alone represents 37% of the total transportation costs and over 23% of total logistics costs, parcel has surpassed rail for the first time, and total inventory carrying costs as a percentage of the \$3.202 trillion total business inventory were 15.65%.
+As shown in Table 2, the total U.S. logistics costs for 2021 were \$1.847 trillion, up 22.4% from 2020.5 This represents 8.03% of the U.S. Gross Domestic Product (GDP). In 1981, the first full year of trucking deregulation, logistics costs were 16.2% of GDP6; in 2000, they were 10.2%,7 and in 2009 they were 7.37%, a record low percentage of GDP until 2020’s 7.22%.8 In 1981, transportation and carrying costs represented 45% and 51% of total costs, respectively9; in 2016, they represented 64% and 29% of the costs, respectively. In 2016, intercity truck transport, full and less-than-truckload (LTL), alone represents 37% of the total transportation costs and over 23% of total logistics costs, parcel has surpassed rail for the first time, and total inventory carrying costs as a percentage of the \$3.202 trillion total business inventory were 15.65%.
 
 Table 2: Total 2021 U.S. Logistics Costs.10
 
@@ -197,7 +197,7 @@ Set that against the trucking rate from Sec. 2. The \$2 per mile is a stable bas
 
 Figure 10: Corner casting, twistlocks on a ship’s deck, and one locked.25
 
-The fitting itself is called a twistlock, and it is as simple as it sounds. It sits in the corner casting between two stacked containers (Fig. 10); pulling the handle turns it, and the turn locks the upper box to the lower one. Unlock it and the box lifts off. That is the whole mechanism, and in some sense the twistlock is what made the global economy work: it is the piece McLean patented, and little things of that kind make a large difference to how well a system runs (a clip of a twistlock in action is worth a look26).
+The fitting itself is called a twistlock, and it is as simple as it sounds. It sits in the corner casting between two stacked containers (Fig. 10); pulling the handle turns it, and the turn locks the upper box to the lower one. Unlock it and the box lifts off. That is the whole mechanism, and in some sense the twistlock is what made the global economy work: it is the piece McLean’s engineer, Keith Tantlinger, designed and patented, and little things of that kind make a large difference to how well a system runs (a clip of a twistlock in action is worth a look26).
 
 ## 5. Ocean and intermodal transport
 
@@ -285,9 +285,9 @@ Figure 24: The Savannah logistics cluster: container terminals on the river, and
 
 Fig. 24 is what that looks like from the air. The container terminals sit on the Savannah River, and the large buildings spread inland from them are transloading facilities: Walmart, Home Depot, Target, IKEA. This is what grows around a port that transloads, and it is not something one sees without an aerial photograph.
 
-Figure 25: Two commercial-vehicle lanes proposed in the I-75 median, north from the port toward Atlanta.42
+Figure 25: Two commercial-vehicle lanes proposed beside northbound I-75, from Macon toward Atlanta.42
 
-The chain that produced Fig. 25 starts at the canal. Widening it brought more freight into Savannah, that freight has to reach destinations inland and north, and the truck share of I-75’s capacity grew accordingly. The answer proposed is a road for trucks only: two barrier-separated lanes in the I-75 median, reserved for commercial vehicles, running from just south of Atlanta down toward the port. Taking the trucks out of the general-purpose lanes is expected to reduce congestion, reduce truck-and-car accidents, and cut the maintenance those lanes need. It is to open to traffic in 2032 at an estimated \$2 billion.43 It is the kind of infrastructure worth having more of, and a corridor like I-95 north of Richmond is the obvious candidate.
+The chain that produced Fig. 25 starts at the canal. Widening it brought more freight into Savannah, that freight has to reach destinations inland and north, and the truck share of I-75’s capacity grew accordingly. The answer proposed is a road for trucks only: two barrier-separated northbound lanes on I-75, reserved for commercial vehicles, running about 41 miles from Macon to McDonough, south of Atlanta. Taking the trucks out of the general-purpose lanes is expected to reduce congestion, reduce truck-and-car accidents, and cut the maintenance those lanes need. It is to open to traffic in 2032 at an estimated \$3.5 billion.43 It is the kind of infrastructure worth having more of, and a corridor like I-95 north of Richmond is the obvious candidate.
 
 Figure 26: The Appalachian Regional Port: 388 miles of rail from Savannah, and the terminal at the far end.44
 
@@ -373,11 +373,11 @@ John Schulz, “State of Logistics 2022: Out of sync,” Logistics Management, 2
 
 -
 
-Schulz, J.D., “State of Logistics 2010: Business logistics costs fall 18.2 percent,” Modern Material Handling, Jun. 9, 2010.
+Schulz, J.D., “State of Logistics 2010: Business logistics costs fall 18.2 percent,” Modern Materials Handling, Jun. 9, 2010, https://www.mmh.com/article/state_of_logistics_2010_business_logistics_costs_fall_18.2_percent.
 
 -
 
-Trunick, P.A., 2005, “Can we hold the line on logistics costs?” Logistics TODAY, Penton Media.
+Trunick, P.A., 2005, “Can we hold the line on logistics costs?” Logistics TODAY, Penton Media, https://www.mhlnews.com/transportation-distribution/article/22034892/can-we-hold-the-line-on-logistics-costs.
 
 -
 
@@ -389,7 +389,7 @@ Logistics Costs and U.S. Gross Domestic Product, Federal Highway Administration,
 
 -
 
-CSCMP’s 33rd Annual State of Logistics Report, as reported in Schulz, “State of Logistics 2022.”
+Kearney, State of Logistics Report 2022: Executive Summary, CSCMP’s 33rd Annual State of Logistics Report, presented by Penske Logistics, 2022, p. 1.
 
 -
 
@@ -401,7 +401,7 @@ Record low.
 
 -
 
-2024 from CSCMP’s 36th Annual State of Logistics Report (released 3 June 2025), which put U.S. business logistics costs at \$2.58 trillion; 2025 from the 37th (June 2026), which put them at \$2.40 trillion and gave the split as 61.8% transportation, 30.4% inventory carrying and 7.8% other. Each row records the year as first published. CSCMP revises the whole series with each report, so the current basis differs: the 37th restates 2022 at 10.2%, 2023 at 8.4% and 2024 at 8.3%, against the 9.04%, 8.76% and 8.8% shown here. The difference is a change of basis, not an error in either figure.
+2024 from CSCMP’s 36th Annual State of Logistics Report (released 3 June 2025), which put U.S. business logistics costs at \$2.58 trillion; 2025 from the 37th (June 2026), which put them at \$2.40 trillion and gave the split as 61.8% transportation, 30.4% inventory carrying and 7.8% other, as reported by Penske Logistics (3 June 2025) and Supply Chain Digest (26 June 2026). Each row records the year as first published. CSCMP revises the whole series with each report, so the current basis differs: the 37th restates 2022 at 10.2%, 2023 at 8.4% and 2024 at 8.3%, against the 9.04%, 8.76% and 8.8% shown here. The difference is a change of basis, not an error in either figure.
 
 -
 
@@ -417,7 +417,7 @@ F. M. B. A. Furtado, “U.S. and European Freight Railways: The Differences That
 
 -
 
-http://fineartamerica.com/featured/knight-riding-horse-sword-cartoon-aloysius-patrimonio.html.
+Aloysius Patrimonio, Knight Riding Horse Sword Cartoon, Fine Art America, https://fineartamerica.com/featured/knight-riding-horse-sword-cartoon-aloysius-patrimonio.html.
 
 -
 
@@ -425,27 +425,27 @@ Freight team, ca. 1905. Library of Congress, Prints and Photographs Division, ht
 
 -
 
-https://www.quora.com/What-are-some-rare-photos-of-world-history/answer/Ryan-Bales-5.
+Jan Collsiöö, Kungsgatan, Stockholm, 3 September 1967, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Kungsgatan_1967.jpg, public domain in Sweden.
 
 -
 
-PBS, They Made America, http://www.pbs.org/wgbh/theymadeamerica/whomade/mclean_hi.html.
+PBS, They Made America, http://www.pbs.org/wgbh/theymadeamerica/whomade/mclean_hi.html; and, for the patents, Charles W. Ebeling, “Evolution of a Box,” Invention & Technology 23(4), Winter 2009, https://www.inventionandtech.com/node/86722.
 
 -
 
-Taggart, S., 1999, “The 20-Ton Packet,” Wired, Oct.
+Taggart, S., 1999, “The 20-Ton Packet,” Wired, Oct., https://web.archive.org/web/19991128184101/http://www.wired.com/wired/archive/7.10/ports.html.
 
 -
 
-Container photograph, Wikimedia Commons, http://en.wikipedia.org/wiki/File:Container_01_KMJ.jpg; identification system, Jean-Paul Rodrigue, The Geography of Transport Systems, http://people.hofstra.edu/geotrans/eng/ch3en/conc3en/container_identification_system.html.
+Container photograph: KMJ, Wikimedia Commons, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Container_01_KMJ.jpg, background removed; identification system: Jean-Paul Rodrigue, The Geography of Transport Systems, 6th ed., https://transportgeography.org/contents/chapter5/intermodal-transportation-containerization/container-identification-system/.
 
 -
 
-Freightos Baltic Index (FBX), https://fbx.freightos.com/freight-index/FBX.
+Freightos Baltic Index (FBX), https://www.freightos.com/enterprise/terminal/freightos-baltic-index-global-container-pricing-index/.
 
 -
 
-The first two readings are his own. The third is the FBX global index as reported on 7 September 2026 by IndexBox, Weekly Container Shipping Rates, which quotes the index’s latest weekly update at \$3,520; it is a trade report quoting the index rather than a reading taken from the index directly, the index’s own chart being available only behind a sign-up.
+The first two readings are his own. The third is the FBX global index for the week of 7 September 2026 as reported by Container News, “Transpacific freight rates climb as Europe extends decline,” 14 September 2026, https://container-news.com/transpacific-freight-rates-climb-as-europe-extends-decline/; it is a trade report quoting the index rather than a reading taken from the index directly, the index’s own chart being available only behind a sign-up.
 
 -
 
@@ -453,7 +453,7 @@ Wikipedia, Twistlock, http://en.wikipedia.org/wiki/Twistlock.
 
 -
 
-Twistlocks explained, mdiddams, https://www.youtube.com/watch?v=wXXnEzXAip4. Linked rather than embedded: this project renders every lecture with embed-resources: true, which inlines an iframe’s source as a scriptless snapshot, so an embedded player shows a black frame and does nothing.
+Twistlocks explained, mdiddams, https://www.youtube.com/watch?v=wXXnEzXAip4.
 
 -
 
@@ -461,27 +461,27 @@ Economist, 2004, “Boxed in and clogged up,” Economist, Oct. 14.
 
 -
 
-Cycle diagram, Smithsonian, America on the Move, http://americanhistory.si.edu/onthemove/collection/image_826.html; CenterPoint aerial, http://www.flickr.com/photos/49394874@N08/5125215424/.
+Cycle diagram, Smithsonian, America on the Move, http://americanhistory.si.edu/onthemove/collection/image_826.html; CenterPoint aerial, Bill Cobb, flickr, all rights reserved, https://www.flickr.com/photos/49394874@N08/5125215424/.
 
 -
 
-Jean-Paul Rodrigue, The Geography of Transport Systems, after Drewry Shipping Consultants. Rates are for full container loads and include the base ocean shipping rate, port charges at both origin and destination, fuel surcharges and all other surcharges. The site moved from people.hofstra.edu/geotrans; the figures are those of 2010.
+Jean-Paul Rodrigue, The Geography of Transport Systems, after Drewry Shipping Consultants, https://transportgeography.org/contents/chapter3/transport-costs/container-shipping-rates-40-foot-container/. Rates are for full container loads and include the base ocean shipping rate, port charges at both origin and destination, fuel surcharges and all other surcharges. The site moved from people.hofstra.edu/geotrans; the figures are those of 2010.
 
 -
 
-Gregory Arnold, Global Supply Chain Trends and the Impact on North American Distribution Markets, Prologis, presented to the U.S. Department of Transportation Federal Highway Administration, 15 July 2009.
+Gregory Arnold, Global Supply Chain Trends and the Impact on North American Distribution Markets, Prologis, presented to the U.S. Department of Transportation Federal Highway Administration, 15 July 2009, FHWA Talking Freight seminar, transcript at https://www.fhwa.dot.gov/Planning/freight_planning/talking_freight/july15transcript.cfm.
 
 -
 
-The 2016 locks are 1,400 ft long by 180 ft wide, but Nimitz- and Ford-class carriers are blocked by the width of their sponsons; see Center for Maritime Strategy, “Can the Greatest Maritime Infrastructure Project Ever Provide Even More Benefits to the United States?” (February 2025). In March 2026, USS Nimitz transferred from Bremerton to Norfolk via a 12,400-nautical-mile route around South America rather than through the canal.
+The 2016 locks are 1,400 ft long by 180 ft wide, but Nimitz- and Ford-class carriers are blocked by the width of their sponsons; see Center for Maritime Strategy, “Can the Greatest Maritime Infrastructure Project Ever Provide Even More Benefits to the United States?” (February 2025). USS Nimitz left Bremerton in March 2026 and reached Norfolk in July by a roughly 12,400-nautical-mile route around South America, rather than through the canal (19FortyFive, 9 April 2026, https://www.19fortyfive.com/2026/04/u-s-navy-deploys-nuclear-powered-aircraft-carrier-uss-nimitz-to-south-america-for-1-last-mission-before-retirement-comes/).
 
 -
 
-The 2015 Expansion of the Panama Canal and the Impacts on the North American Container Fleet, John Vickerman, 2013. The third set of locks opened on 26 June 2016, after the presentation the figure comes from was given, which is why it is drawn as a forthcoming change.
+Cushman & Wakefield, The New Age of Trade: The Americas, industrial white paper for the NAIOP Research Foundation, January 2009, p. 19. The third set of locks opened on 26 June 2016, after the report was written, which is why it is drawn as a forthcoming change.
 
 -
 
-NAIOP Research Foundation, The New Age of Trade: The Americas. The foundation’s copy at naiop.org/foundation/newageoftrade.pdf no longer resolves, checked 18 September 2026.
+WorleyParsons, as reported in Robert J. Bowman, “Who Loses With Panama Canal Expansion? Maybe No One,” SupplyChainBrain, 27 June 2011, https://www.supplychainbrain.com/articles/10840-who-loses-with-panama-canal-expansion-maybe-no-one-1.
 
 -
 
@@ -493,27 +493,27 @@ Jean-Paul Rodrigue, The Geography of Transport Systems, Major North American Rai
 
 -
 
-Alameda Corridor Transportation Authority, https://www.acta.org/about/who-we-are/.
+Alameda Corridor Transportation Authority, https://www.acta.org/about/history/.
 
 -
 
-Radu Săgeată, Rhine–Main–Danube transcontinental axis, 2012, as credited on the map itself; reproduced at https://www.researchgate.net/figure/Rhine-Main-Danube-transcontinental-axis-1-Navigable-rivers-2-Navigable-canals-A_fig1_278023765. See also Rhine–Main–Danube Canal, Wikipedia, https://en.wikipedia.org/wiki/Rhine%E2%80%93Main%E2%80%93Danube_Canal. The map’s numbered legend is not expanded on the figure; what the passage uses is the continuous navigable line from Rotterdam to the Black Sea.
+Rhine–Main–Danube transcontinental axis, from J. Rechnitzer (ed.), 2009, p. 11, as reproduced in R. Săgeată, “River and Sea Transports in Romania in the European Union Strategy for the Danube Region Perspective,” 2012, https://www.researchgate.net/figure/Rhine-Main-Danube-transcontinental-axis-1-Navigable-rivers-2-Navigable-canals-A_fig1_278023765. See also Rhine–Main–Danube Canal, Wikipedia, https://en.wikipedia.org/wiki/Rhine%E2%80%93Main%E2%80%93Danube_Canal. The map’s numbered legend is not expanded on the figure; what the passage uses is the continuous navigable line from Rotterdam to the Black Sea.
 
 -
 
-Image and history: http://vanderheide.ca/blog/wp-content/uploads/2017/09/063.jpg and Ernie Smith, The Railroad Barcode That Came Before the UPC, Tedium, 5 September 2017, https://tedium.co/2017/09/05/kartrak-railroad-barcode-history/.
+Image and history: http://vanderheide.ca/blog/wp-content/uploads/2017/09/063.jpg and Ernie Smith, KarTrak: How Railroads Got Barcodes First, Tedium, 4 May 2022 (first published 5 September 2017), https://tedium.co/2022/05/04/kartrak-railroad-barcode-history/.
 
 -
 
-Tag and reader photographs, Wikimedia Commons, http://en.wikipedia.org/wiki/File:AEItag.jpg and http://en.wikipedia.org/wiki/File:AEIreader.jpg; reader map from Railinc’s IRFi user guide, https://www.railinc.com/irfidoc/help/IRFiUserGuide.pdf.
+Tag and reader photographs: Harvey Henkelmann, Wikimedia Commons (tag free with attribution, reader CC BY-SA 3.0), https://commons.wikimedia.org/wiki/File:AEItag.jpg and https://commons.wikimedia.org/wiki/File:AEIreader.jpg; reader map from Railinc’s IRFi user guide (2012), https://web.archive.org/web/20120518233725/http://www.railinc.com/irfidoc/help/IRFiUserGuide.pdf.
 
 -
 
-NAIOP Research Foundation, The New Age of Trade.
+Cushman & Wakefield, The New Age of Trade: The Americas, industrial white paper for the NAIOP Research Foundation, January 2009, p. 12.
 
 -
 
-Jean-Paul Rodrigue, The Port of Savannah Logistics Cluster, https://transportgeography.org/?page_id=8490. The site moved from people.hofstra.edu/geotrans, and this is the current location of the same study, checked 18 September 2026.
+Jean-Paul Rodrigue, The Port of Savannah Logistics Cluster, in T. Notteboom, A. Pallis and J.-P. Rodrigue, Port Economics, Management and Policy, https://porteconomicsmanagement.org/pemp/contents/part12/port-of-savannah-logistics-cluster/.
 
 -
 
@@ -521,7 +521,7 @@ Georgia Department of Transportation, I-75 Commercial Vehicle Lanes, project fac
 
 -
 
-Status checked 18 September 2026. The project is in design and environmental review, with construction expected to begin in 2027 and finish about 2032, at roughly \$2 billion for 41 miles of barrier-separated lanes through Henry, Spalding, Butts, Lamar and Monroe counties. The slide’s 2029 opening and \$1.8 billion estimate were current when it was made.
+Status checked 30 November 2026. The project is in design and environmental review, with construction expected to begin in 2027 and finish about 2032, at roughly \$3.5 billion for 41 miles of barrier-separated lanes through Henry, Spalding, Butts, Lamar and Monroe counties; see FreightWaves, “Georgia Is Building 41 Miles of Toll-Free, Truck-Only Lanes on I-75,” 26 July 2026, https://www.freightwaves.com/news/georgia-is-building-41-miles-of-toll-free-truck-only-lanes-on-i-75-gdot-thinks-nearly-every-truck-will-use-them. The slide’s 2029 opening and \$1.8 billion estimate were current when it was made.
 
 -
 
@@ -529,8 +529,8 @@ Georgia Ports Authority, Appalachian Regional Port, https://gaports.com/faciliti
 
 -
 
-The straight truck from Ryder’s reservation vehicle images, reservations.ryder.com, and the tractor-trailer from Manheim’s vehicle images, manheim.com.au.
+Wikimedia Commons, each resized: straight truck, Jason Lawrence, CC BY 2.5, https://commons.wikimedia.org/wiki/File:International_Durastar_4400_crop.jpg; tractor-trailer, Alexis Jazz, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Pahrump,_Nevada_-_McLane_semi-trailer_truck_with_trailer.jpg; bobtail, Raunet, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Volvo_bobtail_semi-truck_(LandSpan).jpg.
 
 -
 
-Doubles, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:40_foot_container_turnpike_double.jpg; fifth wheel, heavycherry.com.
+Doubles: Kcida10, Wikimedia Commons, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:40_foot_container_turnpike_double.jpg; fifth wheel, heavycherry.com, a site now offline.

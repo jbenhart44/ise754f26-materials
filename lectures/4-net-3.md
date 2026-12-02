@@ -2013,15 +2013,15 @@ In 2024 fuel was about 21 percent of the cost of operating a truck, \$0.48 of \$
 
 -
 
-APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts and the time fences (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16.
+APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16. For the rules either side of a time fence, Oracle, JD Edwards EnterpriseOne 9.2 documentation, “Time Fence Rules for DRP, MRP, and MPS (UDC 34/TF),” docs.oracle.com, accessed 2026-12-01.
 
 -
 
-APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts and the time fences (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16.
+APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16. For the rules either side of a time fence, Oracle, JD Edwards EnterpriseOne 9.2 documentation, “Time Fence Rules for DRP, MRP, and MPS (UDC 34/TF),” docs.oracle.com, accessed 2026-12-01.
 
 -
 
-APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts and the time fences (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16.
+APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16. For the rules either side of a time fence, Oracle, JD Edwards EnterpriseOne 9.2 documentation, “Time Fence Rules for DRP, MRP, and MPS (UDC 34/TF),” docs.oracle.com, accessed 2026-12-01.
 
 -
 
@@ -2029,7 +2029,7 @@ S. Chopra and P. Meindl, Supply Chain Management: Strategy, Planning, and Operat
 
 -
 
-R. J. Hyndman and G. Athanasopoulos, Forecasting: Principles and Practice, 3rd ed., OTexts, 2021, Secs. 5.5 and 8.3, otexts.com/fpp3, accessed 2026-10-16. Free online, and the place to read further on forecasting.
+R. J. Hyndman and G. Athanasopoulos, Forecasting: Principles and Practice, 3rd ed., OTexts, 2021, Secs. 5.2 and 5.5, otexts.com/fpp3, accessed 2026-10-16. Free online, and the place to read further on forecasting.
 
 -
 
@@ -2041,11 +2041,11 @@ A. Federgruen and M. Tzur, “Minimal forecast horizons and a new planning proce
 
 -
 
-C.-Y. Lee and E. V. Denardo, “Rolling planning horizons: error bounds for the dynamic lot size model,” Mathematics of Operations Research 11(3), 1986, 423, doi:10.1287/moor.11.3.423, bound the cost of planning over a finite horizon by the value of perfect information about the data beyond it.
+C.-Y. Lee and E. V. Denardo, “Rolling planning horizons: error bounds for the dynamic lot size model,” Mathematics of Operations Research 11(3), 1986, 423-432, https://doi.org/10.1287/moor.11.3.423, bound the cost of planning over a finite horizon by the value of perfect information about the data beyond it.
 
 -
 
-APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts and the time fences (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16.
+APICS, CPIM Learning System, Module 1, excerpts published by ASCM: 2020 edition, pp. 1-58 to 1-66, quoting the APICS Dictionary, 16th ed., for the planning hierarchy (learningsystem.ascm.org/wp-content/uploads/2019/11/CPIM_LS_2020_Excerpt.pdf); 2019 edition, pp. 1-207 to 1-211, for orders displacing forecasts (learningsystem.ascm.org/wp-content/uploads/2018/11/APICS_CPIM_2019_Excerpt.pdf); accessed 2026-10-16. For the rules either side of a time fence, Oracle, JD Edwards EnterpriseOne 9.2 documentation, “Time Fence Rules for DRP, MRP, and MPS (UDC 34/TF),” docs.oracle.com, accessed 2026-12-01.
 
 -
 

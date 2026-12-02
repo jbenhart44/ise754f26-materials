@@ -1959,7 +1959,7 @@ R. K. Ahuja, T. L. Magnanti and J. B. Orlin, Network Flows: Theory, Algorithms, 
 
 -
 
-P. E. Hart, N. J. Nilsson and B. Raphael, “A formal basis for the heuristic determination of minimum cost paths,” IEEE Transactions on Systems Science and Cybernetics, 4(2), 1968, pp. 100–107, where A* was introduced.
+P. E. Hart, N. J. Nilsson and B. Raphael, “A formal basis for the heuristic determination of minimum cost paths,” IEEE Transactions on Systems Science and Cybernetics, 4(2), 1968, pp. 100–107, https://doi.org/10.1109/TSSC.1968.300136, where A* was introduced.
 
 -
 
@@ -1971,7 +1971,7 @@ H. Bast, D. Delling, A. Goldberg, M. Müller-Hannemann, T. Pajor, P. Sanders, D.
 
 -
 
-Bureau of Transportation Statistics, National Transportation Atlas Database, FAF5 Network Links, data dictionary doi:10.21949/1529027.
+Bureau of Transportation Statistics, Freight Analysis Framework (FAF5) Network Links, National Transportation Atlas Database, 2022, data dictionary https://doi.org/10.21949/1529027.
 
 -
 
@@ -1979,7 +1979,7 @@ Center for Transportation Analysis, Oak Ridge National Laboratory, Description o
 
 -
 
-Federal Highway Administration, FAF 5.0 Model Network Database Data Dictionary, 2022; and Federal Highway Administration, “National Highway Planning Network,” https://www.fhwa.dot.gov/planning/processes/tools/nhpn/.
+Bureau of Transportation Statistics, Freight Analysis Framework (FAF5) Network Links, National Transportation Atlas Database, 2022, https://catalog.data.gov/dataset/freight-analysis-framework-faf5-network-links; National Transportation Research Center, Oak Ridge National Laboratory, Freight Analysis Framework Version 5, https://faf.ornl.gov/faf5/; and Federal Highway Administration, “National Highway Planning Network,” https://www.fhwa.dot.gov/planning/processes/tools/nhpn/.
 
 -
 

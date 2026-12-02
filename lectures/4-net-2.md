@@ -2494,4 +2494,4 @@ NC State University, “Work to Begin on Traffic Gates,” news.ncsu.edu/2012/12
 
 -
 
-OSRM car profile, profiles/car.lua and profiles/lib/way_handlers.lua in github.com/Project-OSRM/osrm-backend, accessed 2026-10-14: a way’s maxspeed times speed_reduction = 0.8, and turn_penalty = 7.5 (s) scaled by the angle of the turn; vehicle is in its access_tags_hierarchy, and no in its access_tag_blacklist.
+The demo server’s car profile, car.lua in github.com/fossgis-routing-server/cbf-routing-profiles, and profiles/lib/way_handlers.lua in github.com/Project-OSRM/osrm-backend, accessed 2026-10-14: a way’s maxspeed times speed_reduction = 0.8, and turn_penalty = 7.5 (s) scaled by the angle of the turn; vehicle is in its access_tags_hierarchy, and no in its access_tag_blacklist.
