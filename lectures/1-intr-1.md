@@ -216,7 +216,7 @@ Example 1: McDonald’s restaurants
 
 Estimate the number of McDonald’s restaurants in the U.S. (assume no internet).
 
-“Reasonable” guesstimates can be made for all of the parameters except customer demand, so the geometric mean of the estimated lower and upper bounds on demand is used. The actual number of McDonald’s restaurants in the U.S. as of 2013 was 14,267,6 around 11% below the estimate. A key assumption is that the number of restaurants has reached market saturation, so the entire U.S. population can be used as the customer base. A single-leap guess at the store count would span from perhaps 50, one per state, to hundreds of millions, one per person, a bracket whose guesstimate is wrong by orders of magnitude; decomposing the estimate into individually reasonable factors is what can make the result more accurate.
+“Reasonable” guesstimates can be made for all of the parameters except customer demand, so the geometric mean of the estimated lower and upper bounds on demand is used. The actual number of McDonald’s restaurants in the U.S. as of 2013 was 14,278,6 around 11% below the estimate. A key assumption is that the number of restaurants has reached market saturation, so the entire U.S. population can be used as the customer base. A single-leap guess at the store count would span from perhaps 50, one per state, to hundreds of millions, one per person, a bracket whose guesstimate is wrong by orders of magnitude; decomposing the estimate into individually reasonable factors is what can make the result more accurate.
 
 All parameters except per-capita demand can be guesstimated directly. For demand, take a lower bound $\text{LB}$ = 1 order/person-yr and an upper bound $\text{UB}$ = 350 order/person-yr (one order per person-day over a 350-day operating year), and use their geometric mean:
 
@@ -559,7 +559,7 @@ Image generated with DALL·E.
 
 -
 
-Source: “Number of McDonald’s restaurants in North America in 2012 and 2013, by country,” Statista.
+Source: McDonald’s Corporation, Form 10-K for the fiscal year ended December 31, 2013 (2013 Annual Report), p. 19, “Systemwide restaurants at year end,” U.S., satellite restaurants included.
 
 -
 

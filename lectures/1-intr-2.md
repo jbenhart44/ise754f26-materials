@@ -1087,7 +1087,7 @@ Table 3: Lecture 1.1’s four examples, the checks each already carried, and the
 
 | | The question | What Lecture 1.1 found | Checked there | Worked below |
 |---|---|---|---|---|
-| Ex. 1 | How many McDonald’s restaurants are in the U.S., with no internet to look it up? | Per-capita demand bracketed between 1 and 350 orders per person-year, geometric mean 18.7; 300,000,000 people; a store open 16 hours a day filling 1 order a minute. About 16,017 stores, against a published 14,267 | Prior, Assumptions, Source | Prior, Assumptions, Source, (Bounds) |
+| Ex. 1 | How many McDonald’s restaurants are in the U.S., with no internet to look it up? | Per-capita demand bracketed between 1 and 350 orders per person-year, geometric mean 18.7; 300,000,000 people; a store open 16 hours a day filling 1 order a minute. About 16,017 stores, against a published 14,278 | Prior, Assumptions, Source | Prior, Assumptions, Source, (Bounds) |
 | Ex. 2 | How many truckloads a week does a big-box store receive from its distribution center? | An order averages 0.96 cubic feet, about 3.2 order lanes run at about 24 orders per lane-hour for 15 hours a day, and a trailer holds 3,000 cubic feet. 2.61 truckloads a week, one every 2.7 days | none | (Nudge), (Landmark), (Triangulate) |
 | Ex. 3 | What does commuting cost in time and fuel? | One-way times of 40, 40, 45, 75 and 90 minutes, 20 commuting days a month, doubled for the round trip. About 39 hours a month | none | (Units) |
 | Ex. 4 | What is the average round-trip distance of a pizza delivery within a 3-mile radius? | Estimated at 3.46 mi, then integrated exactly. 4.0 miles, since the mean one-way distance over a disc is $\tfrac{2}{3}R$ | Triangulate | Triangulate |
@@ -1118,7 +1118,7 @@ Triangulate again, on Ex. 4, and this time genuinely independent. The average ro
 
 Balance, on Ex. 2 of this lecture. The 3x3 system is solved with \, and the solution is multiplied back: $\mathbf{A}\,\boldsymbol{x}$ must return $\boldsymbol{b}$. The parts reassemble into the whole they came from, which is the restaurant bill of Sec. 3.2 with matrices in place of line items. Verdict: accept. The statement of that example already asks for this, so a reader has run a Balance check before meeting the name.
 
-Source, on Ex. 1. The estimate of 16,017 is compared against a published count of 14,267, about 11 percent below it. The number was looked up, not recalled, which is the whole of the check: an assistant can cite a figure, a formula, or a function that reads perfectly and does not exist. Verdict: accept, and note that the verdict survives a 11 percent gap, because a guesstimate is asked to land within a factor, not on the number.
+Source, on Ex. 1. The estimate of 16,017 is compared against a published count of 14,278, about 11 percent below it. The number was looked up, not recalled, which is the whole of the check: an assistant can cite a figure, a formula, or a function that reads perfectly and does not exist. Verdict: accept, and note that the verdict survives a 11 percent gap, because a guesstimate is asked to land within a factor, not on the number.
 
 ##### When a check catches something
 
@@ -1130,7 +1130,7 @@ Screens passing, and a confirmation catching what they missed. Now a subtler err
 
 - Units. Still orders per person-year through the same chain. Accept.
 - Bounds. 144.0 million orders a day, one per 2.1 people, comfortably under the ceiling of one per person. Accept.
-- Source. The estimate is now 150,257 stores against a published 14,267, too high by a factor of 10.5. Verdict: reject.
+- Source. The estimate is now 150,257 stores against a published 14,278, too high by a factor of 10.5. Verdict: reject.
 
 The screens were not wrong to pass; nothing about that answer breaks a hard limit. They are cheap precisely because they are weak, and the course rule follows from it: screen every result, but when a result is signed, add a confirmation, because the errors that survive a screen are exactly the ones that look reasonable. The first failing check ends the process, and the fix comes before any further checking.
 

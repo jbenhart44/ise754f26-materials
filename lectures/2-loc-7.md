@@ -656,7 +656,7 @@ Solving report
   Primal bound      30
   Dual bound        30
   Gap               0% (tolerance: 0.01%)
-  P-D integral      0.000129494678698
+  P-D integral      0.000138979618948
   Solution status   feasible
                     30 (objective)
                     0 (bound viol.)
@@ -689,7 +689,7 @@ Presolve is the cheapest of those and the easiest to see. From $2x_1 + 2x_2 \leq
 
 Over 2001 to 2020 the machines got about 20 times faster and the algorithms about 50 times better, which is roughly a thousandfold together.3 That is a large number, and it is much smaller than what came before it: the growth did not extend far past 2000, and the largest single step was taken in the 1990s. What was taken then was a backlog. Some thirty years of theory on cutting planes and on presolve had been published and left unimplemented, and one release of one solver put as much of it into code as its authors could manage.
 
-Where the step change came from is worth knowing, because it is not the kind of thing that happens twice. CPLEX was the first commercial solver and for most of the 1980s it had the market to itself, which is a position with no reason in it to make the product faster. Meanwhile the published theory on cutting planes and on presolve had been accumulating, largely unimplemented, for some thirty years: work a commercial code could have taken up at any time and had not.
+Where the step change came from is worth knowing, because it is not the kind of thing that happens twice. A few commercial codes introduced in the 1970s, SCICONIC, MPSX/370 and MPS III, dominated the field, which is a position with no reason in it to make the product faster. Meanwhile the published theory on cutting planes and on presolve had been accumulating, largely unimplemented, for some thirty years: work a commercial code could have taken up at any time and had not.
 
 Robert Bixby is the one who eventually spent it, and he had co-founded CPLEX himself. He and two colleagues went through that literature, took the theoretical advances no commercial code had picked up, and implemented as many of them as they could; the work took months rather than years, and one release came out of it more than ten times faster than the one before. Once it was done the other vendors followed.4
 
@@ -705,7 +705,7 @@ Table 2: The commercial and open-source MIP solvers most often used.
 
 | Solver | Kind | Note |
 |---|---|---|
-| CPLEX | Commercial | IBM, first commercial solver |
+| CPLEX | Commercial | IBM, first released in 1988 |
 | Gurobi | Commercial | Developed by Robert Bixby (best commercial) |
 | FICO Xpress | Commercial | Used by Coupa |
 | SAS/OR | Commercial | Part of SAS system (not supported in JuMP) |
@@ -1640,8 +1640,8 @@ prt(grow)
 ───────────────────────────────────
 1       20       420     6     0.00
 2       50     2,550    15     0.20
-3      100    10,100    31     1.07
-4      200    40,200    61     8.91
+3      100    10,100    31     1.14
+4      200    40,200    61     9.08
 ```
 
 Ten times the objects is a hundred times the variables and rather more than a hundred times the work. Sixty seconds covers two hundred objects several times over and three hundred comfortably, and stops somewhere past that rather than running all afternoon on an instance nobody meant to pose. A limit that is never reached costs nothing, which is the argument for always setting one.
@@ -1666,10 +1666,10 @@ prt(loose)
 ```text
     gap  bins  seconds
 ──────────────────────
-  exact    61     9.13
-     1%    61     9.21
-     2%    62     5.76
-     5%    62     5.70
+  exact    61     9.14
+     1%    61     9.15
+     2%    62     5.67
+     5%    62     5.75
 ```
 
 NoteReading a solve that stopped early

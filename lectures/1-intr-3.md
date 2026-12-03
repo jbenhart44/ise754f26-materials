@@ -658,7 +658,7 @@ The figure is adapted from Fig. 1.1 in Taylor and Karlin (1998).
 
 -
 
-John D. C. Little and Stephen C. Graves, “Little’s Law,” in D. Chhajed and T. J. Lowe, eds., Building Intuition: Insights from Basic Operations Management Models (Springer, 2008), 81–100.
+John D. C. Little and Stephen C. Graves, “Little’s Law,” in D. Chhajed and T. J. Lowe, eds., Building Intuition: Insights from Basic Operations Management Models and Principles (Springer, 2008), 81–100.
 
 -
 
